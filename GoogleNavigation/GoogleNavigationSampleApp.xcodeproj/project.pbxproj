@@ -46,7 +46,7 @@
 		69E1261DEA6032884F8DBF79 /* NavigationUIOptionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationUIOptionsViewController.swift; sourceTree = "<group>"; };
 		6BE955240EDADAE394FFC0CA /* NavDemoSwitch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavDemoSwitch.swift; sourceTree = "<group>"; };
 		77538FBE427713CB816C755A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		7AED462B824D8CF459C3A820 /* GoogleNavSwiftXCFrameworkDemos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GoogleNavSwiftXCFrameworkDemos.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7AED462B824D8CF459C3A820 /* GoogleNavigationSampleApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GoogleNavigationSampleApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		821EB50DDBB1FEB45F54B146 /* sdkdemos_icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sdkdemos_icon@2x.png"; sourceTree = "<group>"; };
 		97CFEE69AB9CBD4876EAB882 /* BaseSampleViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseSampleViewController.swift; sourceTree = "<group>"; };
 		9B46CD816554630041C1D32E /* BasicNavigationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasicNavigationViewController.swift; sourceTree = "<group>"; };
@@ -120,7 +120,7 @@
 		77AB0A863C92B414E22C212E /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				7AED462B824D8CF459C3A820 /* GoogleNavSwiftXCFrameworkDemos.app */,
+				7AED462B824D8CF459C3A820 /* GoogleNavigationSampleApp.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -154,7 +154,7 @@
 				8A23E6011C6A2E32B082EA0B /* Swift */,
 			);
 			name = Source;
-			path = GoogleNavSwiftXCFrameworkDemos;
+			path = GoogleNavigationSampleApp;
 			sourceTree = "<group>";
 		};
 		C7507AD6121FCBA13885B9A8 /* Resources/Images */ = {
@@ -171,9 +171,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		735052D3B39A21499AC5D736 /* GoogleNavSwiftXCFrameworkDemos */ = {
+		735052D3B39A21499AC5D736 /* GoogleNavigationSampleApp */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B74174651F6063BC55B20C23 /* Build configuration list for PBXNativeTarget "GoogleNavSwiftXCFrameworkDemos" */;
+			buildConfigurationList = B74174651F6063BC55B20C23 /* Build configuration list for PBXNativeTarget "GoogleNavigationSampleApp" */;
 			buildPhases = (
 				A615EB11588E44CCF0E6D13B /* Resources */,
 				4CD2D071AD5D684951B4F799 /* Sources */,
@@ -183,9 +183,9 @@
 			);
 			dependencies = (
 			);
-			name = GoogleNavSwiftXCFrameworkDemos;
-			productName = GoogleNavSwiftXCFrameworkDemos;
-			productReference = 7AED462B824D8CF459C3A820 /* GoogleNavSwiftXCFrameworkDemos.app */;
+			name = GoogleNavigationSampleApp;
+			productName = GoogleNavigationSampleApp;
+			productReference = 7AED462B824D8CF459C3A820 /* GoogleNavigationSampleApp.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -195,7 +195,7 @@
 			isa = PBXProject;
 			attributes = {
 			};
-			buildConfigurationList = BB9913567830DF504254BD54 /* Build configuration list for PBXProject "GoogleNavSwiftXCFrameworkDemos" */;
+			buildConfigurationList = BB9913567830DF504254BD54 /* Build configuration list for PBXProject "GoogleNavigationSampleApp" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 1;
@@ -211,7 +211,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				735052D3B39A21499AC5D736 /* GoogleNavSwiftXCFrameworkDemos */,
+				735052D3B39A21499AC5D736 /* GoogleNavigationSampleApp */,
 			);
 		};
 /* End PBXProject section */
@@ -267,13 +267,13 @@
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = V6JUB3D3PN;
-				INFOPLIST_FILE = ./GoogleNavSwiftXCFrameworkDemos/Info.plist;
+				INFOPLIST_FILE = ./GoogleNavigationSampleApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LIBRARY_SEARCH_PATHS = (
 					.,
 					"$(SDKROOT)/System/Library/Frameworks",
 				);
-				PRODUCT_NAME = GoogleNavSwiftXCFrameworkDemos;
+				PRODUCT_NAME = GoogleNavigationSampleApp;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)";
@@ -294,7 +294,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		B74174651F6063BC55B20C23 /* Build configuration list for PBXNativeTarget "GoogleNavSwiftXCFrameworkDemos" */ = {
+		B74174651F6063BC55B20C23 /* Build configuration list for PBXNativeTarget "GoogleNavigationSampleApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7AB2FEFD1D26E09B00EEEAEE /* Default */,
@@ -302,7 +302,7 @@
 			defaultConfigurationIsVisible = 1;
 			defaultConfigurationName = Default;
 		};
-		BB9913567830DF504254BD54 /* Build configuration list for PBXProject "GoogleNavSwiftXCFrameworkDemos" */ = {
+		BB9913567830DF504254BD54 /* Build configuration list for PBXProject "GoogleNavigationSampleApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				DFD276B9EC32C8109DD912AC /* Default */,
