@@ -15,10 +15,10 @@ The `GoogleNavigation` folder contains the Swift sample code. To use this projec
 
 ```
 $ cd GoogleNavigation
-$ open GoogleNavSwiftXCFrameworkDemos.xcodeproj
+$ open GoogleNavigationSampleApp.xcodeproj
 ```
 
-You will need to add an API Key to `GoogleNavigation/GoogleNavSwiftXCFrameworkDemos/Swift/SDKDemoAPIKey.swift`. Please see the
+You will need to add an API Key to `GoogleNavigation/GoogleNavigationSampleApp/Swift/SDKDemoAPIKey.swift`. Please see the
 [documentation](https://developers.google.com/maps/documentation/navigation/ios-sdk/get-api-key)
 for details on how to get an API Key.
 
