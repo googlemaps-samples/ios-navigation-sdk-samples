@@ -1,0 +1,14 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # Allow version tags (e.g., @v4) for official GitHub actions
+        actions/*: ref-pin
+        github/*: ref-pin
+        dependabot/*: ref-pin
+
+        # Allow version tags/branches for your own internal org actions
+        googlemaps-samples/*: ref-pin
+
+        # Require full 40-character commit SHAs for all third-party actions
+        "*": hash-pin
