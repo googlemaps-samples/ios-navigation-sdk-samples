@@ -7,56 +7,56 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		038A02EFD4E9E9E6B9214812 /* RoutingOptionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C42FB69B214FB18F5A67B950 /* RoutingOptionsViewController.swift */; };
-		15840D6EDEE91AAEB23EDD4B /* NavigationUIOptionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69E1261DEA6032884F8DBF79 /* NavigationUIOptionsViewController.swift */; };
 		173AA08724831C31A790FF35 /* sdkdemos_icon-72.png in Resources */ = {isa = PBXBuildFile; fileRef = F707B406E5F6163D4F9A91B4 /* sdkdemos_icon-72.png */; };
-		1F0732683A6A599F14EFCE51 /* DirectionsListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B441347187E627E16933337D /* DirectionsListViewController.swift */; };
-		36A01C632CFF773859084295 /* DataBackViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B0037238B773A4A26F4B5DE /* DataBackViewController.swift */; };
+		275D22BA30BE420100B0F0C8 /* NavigationSessionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B130BE420100B0F0C8 /* NavigationSessionViewController.swift */; };
+		275D22BB30BE420100B0F0C8 /* GMSRouteStatus+CustomString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22AF30BE420100B0F0C8 /* GMSRouteStatus+CustomString.swift */; };
+		275D22BC30BE420100B0F0C8 /* DirectionsListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22AE30BE420100B0F0C8 /* DirectionsListViewController.swift */; };
+		275D22BD30BE420100B0F0C8 /* RoutingOptionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B330BE420100B0F0C8 /* RoutingOptionsViewController.swift */; };
+		275D22BE30BE420100B0F0C8 /* SideOfRoadViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B430BE420100B0F0C8 /* SideOfRoadViewController.swift */; };
+		275D22BF30BE420100B0F0C8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22A530BE420100B0F0C8 /* AppDelegate.swift */; };
+		275D22C030BE420100B0F0C8 /* SampleListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22A830BE420100B0F0C8 /* SampleListViewController.swift */; };
+		275D22C130BE420100B0F0C8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B830BE420100B0F0C8 /* SceneDelegate.swift */; };
+		275D22C230BE420100B0F0C8 /* Samples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B730BE420100B0F0C8 /* Samples.swift */; };
+		275D22C330BE420100B0F0C8 /* DataBackViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22AD30BE420100B0F0C8 /* DataBackViewController.swift */; };
+		275D22C430BE420100B0F0C8 /* StopoverViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B530BE420100B0F0C8 /* StopoverViewController.swift */; };
+		275D22C530BE420100B0F0C8 /* MenuUIHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B030BE420100B0F0C8 /* MenuUIHelpers.swift */; };
+		275D22C630BE420100B0F0C8 /* NavigationUIOptionsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B230BE420100B0F0C8 /* NavigationUIOptionsViewController.swift */; };
+		275D22C730BE420100B0F0C8 /* NavDemoSwitch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22A930BE420100B0F0C8 /* NavDemoSwitch.swift */; };
+		275D22C830BE420100B0F0C8 /* BasicNavigationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22AC30BE420100B0F0C8 /* BasicNavigationViewController.swift */; };
+		275D22C930BE420100B0F0C8 /* BaseSampleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22AB30BE420100B0F0C8 /* BaseSampleViewController.swift */; };
+		275D22CA30BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22A630BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift */; };
+		275D22CB30BE420100B0F0C8 /* SDKDemoAPIKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B930BE420100B0F0C8 /* SDKDemoAPIKey.swift */; };
 		3A92A5973B714428EFD75CBE /* sdkdemos_icon-72@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 17C85CE7271EB1D14BFD7782 /* sdkdemos_icon-72@2x.png */; };
 		49D133D6F625195FC8521780 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5CE5E48DA228BB59860ACE23 /* UIKit.framework */; };
-		4EEE3524457DE349E3DD37F0 /* Samples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1617FDDABDC70DD453461D77 /* Samples.swift */; };
-		54A7283DE1892D3D78736CAF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77538FBE427713CB816C755A /* AppDelegate.swift */; };
-		5A294265D3EFC4B371C9EDE4 /* NavigationSessionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297A8A512BD957DC1626C57C /* NavigationSessionViewController.swift */; };
 		629711051AE66BD0F8D5D108 /* sdkdemos_icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 821EB50DDBB1FEB45F54B146 /* sdkdemos_icon@2x.png */; };
 		681102D32F774402009813F4 /* GoogleNavigation in Frameworks */ = {isa = PBXBuildFile; productRef = 681102D22F774402009813F4 /* GoogleNavigation */; };
-		6BD4DBC8C93ACDF7F882B8AD /* CarPlayApplicationSceneInformationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA6BDD380853B13035AE4B7 /* CarPlayApplicationSceneInformationController.swift */; };
-		745E78FEA809A2965D74B2CD /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A78AA50DA7CCEEDA35CD2E59 /* SceneDelegate.swift */; };
-		7A474626032F5671D1FC58C2 /* BasicNavigationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B46CD816554630041C1D32E /* BasicNavigationViewController.swift */; };
-		7CB38CAD1A37353EE91306EB /* NavDemoSwitch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE955240EDADAE394FFC0CA /* NavDemoSwitch.swift */; };
-		84BAF0969B29D3CBF17895DA /* StopoverViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4819E459253950DAE6A0D537 /* StopoverViewController.swift */; };
-		AAC874534B8F30AD4E7A5E31 /* SideOfRoadViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12CE7B597AC6A1DCF7896F1 /* SideOfRoadViewController.swift */; };
-		AF157D5A0FD4C291AF3B87BD /* MenuUIHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0163BD5B9A1B07873BF1AFF3 /* MenuUIHelpers.swift */; };
-		AFA47ED7ABA843986B2225B2 /* SDKDemoAPIKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F4F5EC505BBD6A25B59E4E /* SDKDemoAPIKey.swift */; };
 		E1261AC6CA73CE535A6883F5 /* sdkdemos_icon.png in Resources */ = {isa = PBXBuildFile; fileRef = E7E2098C9338CCEA5019C68E /* sdkdemos_icon.png */; };
-		F07CA9640BD3841B8A959C79 /* BaseSampleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97CFEE69AB9CBD4876EAB882 /* BaseSampleViewController.swift */; };
-		F56132BC998B765F6233F232 /* SampleListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D56C0322BA0AE65C91FC3E1 /* SampleListViewController.swift */; };
-		F72E96CF8D8E9CF22663C3E0 /* GMSRouteStatus+CustomString.swift in Sources */ = {isa = PBXBuildFile; fileRef = C990BA4E907B27C466CA96C8 /* GMSRouteStatus+CustomString.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		0163BD5B9A1B07873BF1AFF3 /* MenuUIHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuUIHelpers.swift; sourceTree = "<group>"; };
-		0B0037238B773A4A26F4B5DE /* DataBackViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBackViewController.swift; sourceTree = "<group>"; };
-		1617FDDABDC70DD453461D77 /* Samples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Samples.swift; sourceTree = "<group>"; };
 		17C85CE7271EB1D14BFD7782 /* sdkdemos_icon-72@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sdkdemos_icon-72@2x.png"; sourceTree = "<group>"; };
-		297A8A512BD957DC1626C57C /* NavigationSessionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSessionViewController.swift; sourceTree = "<group>"; };
-		2D56C0322BA0AE65C91FC3E1 /* SampleListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleListViewController.swift; sourceTree = "<group>"; };
-		3BA6BDD380853B13035AE4B7 /* CarPlayApplicationSceneInformationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayApplicationSceneInformationController.swift; sourceTree = "<group>"; };
-		4819E459253950DAE6A0D537 /* StopoverViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopoverViewController.swift; sourceTree = "<group>"; };
+		275D22A530BE420100B0F0C8 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		275D22A630BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlayApplicationSceneInformationController.swift; sourceTree = "<group>"; };
+		275D22A830BE420100B0F0C8 /* SampleListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleListViewController.swift; sourceTree = "<group>"; };
+		275D22A930BE420100B0F0C8 /* NavDemoSwitch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavDemoSwitch.swift; sourceTree = "<group>"; };
+		275D22AB30BE420100B0F0C8 /* BaseSampleViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseSampleViewController.swift; sourceTree = "<group>"; };
+		275D22AC30BE420100B0F0C8 /* BasicNavigationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasicNavigationViewController.swift; sourceTree = "<group>"; };
+		275D22AD30BE420100B0F0C8 /* DataBackViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBackViewController.swift; sourceTree = "<group>"; };
+		275D22AE30BE420100B0F0C8 /* DirectionsListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectionsListViewController.swift; sourceTree = "<group>"; };
+		275D22AF30BE420100B0F0C8 /* GMSRouteStatus+CustomString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GMSRouteStatus+CustomString.swift"; sourceTree = "<group>"; };
+		275D22B030BE420100B0F0C8 /* MenuUIHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuUIHelpers.swift; sourceTree = "<group>"; };
+		275D22B130BE420100B0F0C8 /* NavigationSessionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationSessionViewController.swift; sourceTree = "<group>"; };
+		275D22B230BE420100B0F0C8 /* NavigationUIOptionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationUIOptionsViewController.swift; sourceTree = "<group>"; };
+		275D22B330BE420100B0F0C8 /* RoutingOptionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutingOptionsViewController.swift; sourceTree = "<group>"; };
+		275D22B430BE420100B0F0C8 /* SideOfRoadViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideOfRoadViewController.swift; sourceTree = "<group>"; };
+		275D22B530BE420100B0F0C8 /* StopoverViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopoverViewController.swift; sourceTree = "<group>"; };
+		275D22B730BE420100B0F0C8 /* Samples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Samples.swift; sourceTree = "<group>"; };
+		275D22B830BE420100B0F0C8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		275D22B930BE420100B0F0C8 /* SDKDemoAPIKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDKDemoAPIKey.swift; sourceTree = "<group>"; };
 		5CE5E48DA228BB59860ACE23 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
-		69E1261DEA6032884F8DBF79 /* NavigationUIOptionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationUIOptionsViewController.swift; sourceTree = "<group>"; };
-		6BE955240EDADAE394FFC0CA /* NavDemoSwitch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavDemoSwitch.swift; sourceTree = "<group>"; };
-		77538FBE427713CB816C755A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		7AED462B824D8CF459C3A820 /* GoogleNavigationSampleApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GoogleNavigationSampleApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		821EB50DDBB1FEB45F54B146 /* sdkdemos_icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sdkdemos_icon@2x.png"; sourceTree = "<group>"; };
-		97CFEE69AB9CBD4876EAB882 /* BaseSampleViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseSampleViewController.swift; sourceTree = "<group>"; };
-		9B46CD816554630041C1D32E /* BasicNavigationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasicNavigationViewController.swift; sourceTree = "<group>"; };
-		A78AA50DA7CCEEDA35CD2E59 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		A9F4F5EC505BBD6A25B59E4E /* SDKDemoAPIKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDKDemoAPIKey.swift; sourceTree = "<group>"; };
-		B441347187E627E16933337D /* DirectionsListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectionsListViewController.swift; sourceTree = "<group>"; };
-		C42FB69B214FB18F5A67B950 /* RoutingOptionsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutingOptionsViewController.swift; sourceTree = "<group>"; };
-		C990BA4E907B27C466CA96C8 /* GMSRouteStatus+CustomString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GMSRouteStatus+CustomString.swift"; sourceTree = "<group>"; };
 		E7E2098C9338CCEA5019C68E /* sdkdemos_icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = sdkdemos_icon.png; sourceTree = "<group>"; };
-		F12CE7B597AC6A1DCF7896F1 /* SideOfRoadViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideOfRoadViewController.swift; sourceTree = "<group>"; };
 		F707B406E5F6163D4F9A91B4 /* sdkdemos_icon-72.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sdkdemos_icon-72.png"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -73,14 +73,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		1340D54303F2BBF2727D2920 /* CarPlay */ = {
-			isa = PBXGroup;
-			children = (
-				3BA6BDD380853B13035AE4B7 /* CarPlayApplicationSceneInformationController.swift */,
-			);
-			path = CarPlay;
-			sourceTree = "<group>";
-		};
 		1BF4C93FD285F583BD375BD4 = {
 			isa = PBXGroup;
 			children = (
@@ -90,29 +82,37 @@
 			);
 			sourceTree = "<group>";
 		};
-		39B15B32426E2A4F7F1BC17D /* Utils */ = {
+		275D22A730BE420100B0F0C8 /* CarPlay */ = {
 			isa = PBXGroup;
 			children = (
-				6BE955240EDADAE394FFC0CA /* NavDemoSwitch.swift */,
+				275D22A630BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift */,
+			);
+			path = CarPlay;
+			sourceTree = "<group>";
+		};
+		275D22AA30BE420100B0F0C8 /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				275D22A930BE420100B0F0C8 /* NavDemoSwitch.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
 		};
-		3BF6237C3BB7D227BBBF1ADD /* Samples */ = {
+		275D22B630BE420100B0F0C8 /* Samples */ = {
 			isa = PBXGroup;
 			children = (
-				39B15B32426E2A4F7F1BC17D /* Utils */,
-				97CFEE69AB9CBD4876EAB882 /* BaseSampleViewController.swift */,
-				9B46CD816554630041C1D32E /* BasicNavigationViewController.swift */,
-				0B0037238B773A4A26F4B5DE /* DataBackViewController.swift */,
-				B441347187E627E16933337D /* DirectionsListViewController.swift */,
-				C990BA4E907B27C466CA96C8 /* GMSRouteStatus+CustomString.swift */,
-				0163BD5B9A1B07873BF1AFF3 /* MenuUIHelpers.swift */,
-				297A8A512BD957DC1626C57C /* NavigationSessionViewController.swift */,
-				69E1261DEA6032884F8DBF79 /* NavigationUIOptionsViewController.swift */,
-				C42FB69B214FB18F5A67B950 /* RoutingOptionsViewController.swift */,
-				F12CE7B597AC6A1DCF7896F1 /* SideOfRoadViewController.swift */,
-				4819E459253950DAE6A0D537 /* StopoverViewController.swift */,
+				275D22AA30BE420100B0F0C8 /* Utils */,
+				275D22AB30BE420100B0F0C8 /* BaseSampleViewController.swift */,
+				275D22AC30BE420100B0F0C8 /* BasicNavigationViewController.swift */,
+				275D22AD30BE420100B0F0C8 /* DataBackViewController.swift */,
+				275D22AE30BE420100B0F0C8 /* DirectionsListViewController.swift */,
+				275D22AF30BE420100B0F0C8 /* GMSRouteStatus+CustomString.swift */,
+				275D22B030BE420100B0F0C8 /* MenuUIHelpers.swift */,
+				275D22B130BE420100B0F0C8 /* NavigationSessionViewController.swift */,
+				275D22B230BE420100B0F0C8 /* NavigationUIOptionsViewController.swift */,
+				275D22B330BE420100B0F0C8 /* RoutingOptionsViewController.swift */,
+				275D22B430BE420100B0F0C8 /* SideOfRoadViewController.swift */,
+				275D22B530BE420100B0F0C8 /* StopoverViewController.swift */,
 			);
 			path = Samples;
 			sourceTree = "<group>";
@@ -133,25 +133,17 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		8A23E6011C6A2E32B082EA0B /* Swift */ = {
-			isa = PBXGroup;
-			children = (
-				1340D54303F2BBF2727D2920 /* CarPlay */,
-				3BF6237C3BB7D227BBBF1ADD /* Samples */,
-				77538FBE427713CB816C755A /* AppDelegate.swift */,
-				A9F4F5EC505BBD6A25B59E4E /* SDKDemoAPIKey.swift */,
-				2D56C0322BA0AE65C91FC3E1 /* SampleListViewController.swift */,
-				1617FDDABDC70DD453461D77 /* Samples.swift */,
-				A78AA50DA7CCEEDA35CD2E59 /* SceneDelegate.swift */,
-			);
-			path = Swift;
-			sourceTree = "<group>";
-		};
 		A881143985DFC468E50E55CD /* Source */ = {
 			isa = PBXGroup;
 			children = (
+				275D22A530BE420100B0F0C8 /* AppDelegate.swift */,
+				275D22A730BE420100B0F0C8 /* CarPlay */,
+				275D22A830BE420100B0F0C8 /* SampleListViewController.swift */,
+				275D22B630BE420100B0F0C8 /* Samples */,
+				275D22B730BE420100B0F0C8 /* Samples.swift */,
+				275D22B830BE420100B0F0C8 /* SceneDelegate.swift */,
+				275D22B930BE420100B0F0C8 /* SDKDemoAPIKey.swift */,
 				C7507AD6121FCBA13885B9A8 /* Resources/Images */,
-				8A23E6011C6A2E32B082EA0B /* Swift */,
 			);
 			name = Source;
 			path = GoogleNavigationSampleApp;
@@ -235,24 +227,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6BD4DBC8C93ACDF7F882B8AD /* CarPlayApplicationSceneInformationController.swift in Sources */,
-				1F0732683A6A599F14EFCE51 /* DirectionsListViewController.swift in Sources */,
-				F07CA9640BD3841B8A959C79 /* BaseSampleViewController.swift in Sources */,
-				84BAF0969B29D3CBF17895DA /* StopoverViewController.swift in Sources */,
-				7CB38CAD1A37353EE91306EB /* NavDemoSwitch.swift in Sources */,
-				F72E96CF8D8E9CF22663C3E0 /* GMSRouteStatus+CustomString.swift in Sources */,
-				5A294265D3EFC4B371C9EDE4 /* NavigationSessionViewController.swift in Sources */,
-				038A02EFD4E9E9E6B9214812 /* RoutingOptionsViewController.swift in Sources */,
-				AF157D5A0FD4C291AF3B87BD /* MenuUIHelpers.swift in Sources */,
-				36A01C632CFF773859084295 /* DataBackViewController.swift in Sources */,
-				AAC874534B8F30AD4E7A5E31 /* SideOfRoadViewController.swift in Sources */,
-				15840D6EDEE91AAEB23EDD4B /* NavigationUIOptionsViewController.swift in Sources */,
-				7A474626032F5671D1FC58C2 /* BasicNavigationViewController.swift in Sources */,
-				F56132BC998B765F6233F232 /* SampleListViewController.swift in Sources */,
-				4EEE3524457DE349E3DD37F0 /* Samples.swift in Sources */,
-				54A7283DE1892D3D78736CAF /* AppDelegate.swift in Sources */,
-				AFA47ED7ABA843986B2225B2 /* SDKDemoAPIKey.swift in Sources */,
-				745E78FEA809A2965D74B2CD /* SceneDelegate.swift in Sources */,
+				275D22BA30BE420100B0F0C8 /* NavigationSessionViewController.swift in Sources */,
+				275D22BB30BE420100B0F0C8 /* GMSRouteStatus+CustomString.swift in Sources */,
+				275D22BC30BE420100B0F0C8 /* DirectionsListViewController.swift in Sources */,
+				275D22BD30BE420100B0F0C8 /* RoutingOptionsViewController.swift in Sources */,
+				275D22BE30BE420100B0F0C8 /* SideOfRoadViewController.swift in Sources */,
+				275D22BF30BE420100B0F0C8 /* AppDelegate.swift in Sources */,
+				275D22C030BE420100B0F0C8 /* SampleListViewController.swift in Sources */,
+				275D22C130BE420100B0F0C8 /* SceneDelegate.swift in Sources */,
+				275D22C230BE420100B0F0C8 /* Samples.swift in Sources */,
+				275D22C330BE420100B0F0C8 /* DataBackViewController.swift in Sources */,
+				275D22C430BE420100B0F0C8 /* StopoverViewController.swift in Sources */,
+				275D22C530BE420100B0F0C8 /* MenuUIHelpers.swift in Sources */,
+				275D22C630BE420100B0F0C8 /* NavigationUIOptionsViewController.swift in Sources */,
+				275D22C730BE420100B0F0C8 /* NavDemoSwitch.swift in Sources */,
+				275D22C830BE420100B0F0C8 /* BasicNavigationViewController.swift in Sources */,
+				275D22C930BE420100B0F0C8 /* BaseSampleViewController.swift in Sources */,
+				275D22CA30BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift in Sources */,
+				275D22CB30BE420100B0F0C8 /* SDKDemoAPIKey.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
