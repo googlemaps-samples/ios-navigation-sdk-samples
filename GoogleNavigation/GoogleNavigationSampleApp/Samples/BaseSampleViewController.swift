@@ -12,6 +12,7 @@
 /// permissions and limitations under the License.
 
 import UIKit
+import GoogleNavigation
 
 /// A base class for samples that provides common functionality such as a collapsible menu and does
 /// not demonstrate any significant functionality of Google Navigation SDK.
@@ -147,9 +148,14 @@ class BaseSampleViewController: UIViewController {
 
     // Add a view for messages.
     view.addSubview(messagesView)
+    
+    registerForTraitChanges([UITraitHorizontalSizeClass.self, UITraitVerticalSizeClass.self]) {
+      (self: Self, previousTraitCollection: UITraitCollection) in
+      self.layout()
+    }
 
     setupConstraints()
-    layout(basedOn: UIScreen.main.traitCollection)
+    layout()
   }
 
   override func viewWillAppear(_ animated: Bool) {
@@ -167,11 +173,28 @@ class BaseSampleViewController: UIViewController {
       name: UIResponder.keyboardWillHideNotification,
       object: nil)
   }
+  
+  // MARK: - Set Destinations Error Handling
+  
+  /// Does nothing if the route status is OK; otherwise shows an error dialog with a human-readable message.
+  ///
+  /// Subclasses will often override this to handle the success case differently.
+  open func handleRouteCallback(with routeDescription: NavigationRouteDescription?, error: Error?) {
+    guard routeDescription?.routeStatus != .OK else { return }
+    // Show an error dialog to describe the failure.
+    let message = if let error {
+      "\(String(describing: error))"
+    } else {
+      routeDescription?.routeStatus.description ?? "Invalid arguments"
+    }
+    showErrorMessage(title: "Route failed", message:message)
+  }
 
-  override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-    super.traitCollectionDidChange(previousTraitCollection)
-
-    layout(basedOn: UIScreen.main.traitCollection)
+  /// Shows an error alert.
+  func showErrorMessage(title: String, message: String?) {
+    let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
+    alertController.addAction(UIAlertAction(title: "OK", style: .default))
+    present(alertController, animated: true)
   }
 
   // MARK: - Menu manipulation methods
@@ -327,7 +350,7 @@ class BaseSampleViewController: UIViewController {
     ]
   }
 
-  private func layout(basedOn traitCollection: UITraitCollection) {
+  private func layout() {
     if !sharedConstraints[0].isActive {
       NSLayoutConstraint.activate(sharedConstraints)
     }

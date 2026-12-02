@@ -168,8 +168,8 @@ class DataBackViewController: BaseSampleViewController {
     // Clear previous destinations and set the new destinations.
     let navigator = mapView.navigator
     navigator?.clearDestinations()
-    navigator?.setDestinations(waypoints) { [weak self] routeStatus in
-      self?.handleRouteCallback(with: routeStatus)
+    navigator?.setDestinations(waypoints) { [weak self] routeDescription, error in
+      self?.handleRouteCallback(with: routeDescription, error: error)
     }
   }
 
@@ -213,26 +213,14 @@ class DataBackViewController: BaseSampleViewController {
 
   // MARK: - Private helpers
 
-  /// Handles a route response with the given success or failure status.
-  private func handleRouteCallback(with routeStatus: GMSRouteStatus) {
-    if routeStatus == .OK {
+  override func handleRouteCallback(with routeDescription: NavigationRouteDescription?, error: Error?) {
+    if routeDescription?.routeStatus == .OK {
       mapView.cameraMode = .overview
-    } else {
-      // Show an error dialog to describe the failure.
-      let message = routeStatus.description
-      showErrorMessage(title: "Route failed", message: message)
+      return
     }
+    super.handleRouteCallback(with: routeDescription, error: error)
   }
 
-  /// Shows an error alert.
-  ///
-  /// - Note: This is not normally the best way to handle problems, but is used here for
-  ///   demonstration purposes.
-  private func showErrorMessage(title: String, message: String?) {
-    let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
-    alertController.addAction(UIAlertAction(title: "OK", style: .default))
-    present(alertController, animated: true)
-  }
 }
 
 // MARK: - GMSMapViewDelegate
@@ -306,7 +294,7 @@ extension DataBackViewController: GMSRoadSnappedLocationProviderListener {
 
 // MARK: - Other Extensions
 
-extension GMSNavigationNavState: CustomStringConvertible {
+extension GMSNavigationNavState: @retroactive CustomStringConvertible {
   public var description: String {
     switch self {
     case .rerouting:

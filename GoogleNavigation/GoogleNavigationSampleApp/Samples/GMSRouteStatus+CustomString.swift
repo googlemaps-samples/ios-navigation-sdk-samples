@@ -13,7 +13,7 @@
 
 import GoogleNavigation
 
-extension GMSRouteStatus: CustomStringConvertible {
+extension GMSRouteStatus: @retroactive CustomStringConvertible {
   /// A message to describe the `GMSRouteStatus`.
   public var description: String {
     switch self {

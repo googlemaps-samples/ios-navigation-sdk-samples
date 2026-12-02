@@ -9,7 +9,7 @@
 	<key>CFBundleExecutable</key>
 	<string>${EXECUTABLE_NAME}</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.example.NavSDKDemos</string>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -26,7 +26,7 @@
 	<string>This app needs permission to use your location for turn-by-turn navigation including notifications when the app is in the background.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>This app needs permission to use your location for turn-by-turn navigation including notifications when the app is in the background.</string>
-  <key>NSLocationWhenInUseUsageDescription</key>
+	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>This app needs permission to use your location for turn-by-turn navigation.</string>
 	<key>UIBackgroundModes</key>
 	<array>
