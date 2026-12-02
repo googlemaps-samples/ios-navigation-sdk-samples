@@ -84,9 +84,8 @@ class SampleListViewController: UITableViewController {
   /// Ensures terms and conditions have been accepted and if so loads the given `sample`.
   private func loadSampleWithTermsAndAutorizationsRequest(_ sample: Sample) {
     // Show the terms and conditions.
-    GMSNavigationServices.showTermsAndConditionsDialogIfNeeded(
-      withCompanyName: SampleListViewController.companyName
-    ) { termsAccepted in
+    let options = GMSNavigationTermsAndConditionsOptions(companyName: SampleListViewController.companyName)
+    GMSNavigationServices.showTermsAndConditionsDialogIfNeeded(with: options) { termsAccepted in
       if termsAccepted {
         // First check the existing location authorization status, to ensure that an error is
         // printed if the location authorization has already been rejected. In this case, the system

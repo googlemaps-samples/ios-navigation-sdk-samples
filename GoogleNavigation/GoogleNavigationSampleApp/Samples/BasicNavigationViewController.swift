@@ -79,7 +79,7 @@ class BasicNavigationViewController: UIViewController {
     // object when a valid CLLocationCoordinate2D object is passed in. Validity of
     // CLLocationCoordinate2D is ensured by its own initializer.
     let destinations = [GMSNavigationWaypoint(location: coordinate, title: "Destination Point")!]
-    mapView.navigator?.setDestinations(destinations) { [weak self] routeStatus in
+    mapView.navigator?.setDestinations(destinations) { [weak self] routeDescription, error in
       guard let self = self else { return }
       self.mapView.navigator?.isGuidanceActive = true
       self.mapView.locationSimulator?.simulateLocationsAlongExistingRoute()

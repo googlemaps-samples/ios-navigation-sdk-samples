@@ -145,21 +145,9 @@ class StopoverViewController: BaseSampleViewController {
       waypoint.vehicleStopover = vehicleStopover
     }
     mapView.navigator?.clearDestinations()
-    mapView.navigator?.setDestinations(waypoints) { [weak self] (routeStatus) in
-      self?.handleRouteCallback(with: routeStatus)
+    mapView.navigator?.setDestinations(waypoints) { [weak self] routeDescription, error in
+      self?.handleRouteCallback(with: routeDescription, error: error)
     }
-  }
-
-  /// Handles a route response with the given success or failure status.
-  private func handleRouteCallback(with routeStatus: GMSRouteStatus) {
-    guard routeStatus != .OK else { return }
-    // Show an error dialog to describe the failure.
-    let message = routeStatus.description
-    let alertController = UIAlertController(
-      title: "Route failed", message: message, preferredStyle: .alert)
-    let defaultAction = UIAlertAction(title: "OK", style: .default)
-    alertController.addAction(defaultAction)
-    present(alertController, animated: true)
   }
 
   @objc func clearDestination() {

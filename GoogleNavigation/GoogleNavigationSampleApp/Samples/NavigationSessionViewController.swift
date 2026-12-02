@@ -113,7 +113,7 @@ class NavigationSessionViewController: BaseSampleViewController {
 
   // The main map view.
   private lazy var mapView: GMSMapView = {
-    let mapView = GMSMapView(frame: .zero)
+    let mapView = GMSMapView()
     mapView.delegate = self
     mapView.isNavigationEnabled = false
     mapView.overrideUserInterfaceStyle = .unspecified
@@ -196,19 +196,18 @@ class NavigationSessionViewController: BaseSampleViewController {
 
   @objc private func continueToNextWaypoint() {
     guard let navigator = navigator else { return }
-    navigator.setDestinations(waypoints) { [weak self] routeStatus in
-      self?.handleRouteCallbackWithStatus(routeStatus)
+    navigator.setDestinations(waypoints) { [weak self] routeDescription, error in
+      self?.handleRouteCallbackWithStatus(routeDescription, error: error)
     }
     updateControls()
   }
 
-  private func handleRouteCallbackWithStatus(_ routeStatus: GMSRouteStatus) {
-    switch routeStatus {
-    case .OK:
+  private func handleRouteCallbackWithStatus(_ routeDescription: NavigationRouteDescription?, error: Error?) {
+    if routeDescription?.routeStatus == .OK {
       startNavigation()
-    default:
-      print("Error setting destinations: \(routeStatus)")
+      return
     }
+    super.handleRouteCallback(with: routeDescription, error: error)
   }
 
   @objc private func clearDestinations() {
@@ -252,7 +251,7 @@ class NavigationSessionViewController: BaseSampleViewController {
 
   private func startNavigation() {
     guard let navigationSession = navigationSession,
-      let locationSimulator = navigationSession.locationSimulator, let navigator = navigator
+          navigationSession.locationSimulator != nil, navigator != nil
     else { return }
     mapView.isMyLocationEnabled = false
     mapView.enableNavigation(with: navigationSession)
@@ -262,7 +261,7 @@ class NavigationSessionViewController: BaseSampleViewController {
 
   private func stopNavigation() {
     guard let navigationSession = navigationSession,
-      let locationSimulator = navigationSession.locationSimulator, let navigator = navigator
+      navigationSession.locationSimulator != nil, navigator != nil
     else { return }
     mapView.cameraMode = .overview
     mapView.isNavigationEnabled = false

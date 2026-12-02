@@ -35,10 +35,8 @@ class CarPlayApplicationSceneInformationController {
 
   private static func didTapShowToSButton() {
     GMSNavigationServices.resetTermsAndConditionsAccepted()
-    GMSNavigationServices.showTermsAndConditionsDialogIfNeeded(
-      withCompanyName: "Nav Demo Company",
-      callback: { termsAccepted in
-      })
+    let options = GMSNavigationTermsAndConditionsOptions(companyName: "Nav Demo Company")
+    GMSNavigationServices.showTermsAndConditionsDialogIfNeeded(with: options, callback: { _ in })
   }
 
 }

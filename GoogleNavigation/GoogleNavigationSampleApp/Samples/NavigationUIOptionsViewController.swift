@@ -53,16 +53,18 @@ class NavigationUIOptionsViewController: BaseSampleViewController {
   ///
   /// It will only be enabled when navigation has arrived at a waypoint.
   private lazy var continueToNextWaypointButton: UIButton = {
-    let button = UIButton(type: .system)
+    var configuration = UIButton.Configuration.filled()
+    configuration.contentInsets = NSDirectionalEdgeInsets(
+      top: Constants.standardPadding,
+      leading: Constants.standardPadding,
+      bottom: Constants.standardPadding,
+      trailing: Constants.standardPadding)
+    configuration.cornerStyle = .fixed
+    configuration.background.cornerRadius = 5
+    let button = UIButton(configuration: configuration)
     button.backgroundColor = .systemGray
     button.setTitleColor(.white, for: .normal)
     button.setTitleColor(.lightText, for: .disabled)
-    button.layer.cornerRadius = 5.0
-    button.contentEdgeInsets = UIEdgeInsets(
-      top: Constants.standardPadding,
-      left: Constants.standardPadding,
-      bottom: Constants.standardPadding,
-      right: Constants.standardPadding)
     button.setTitle("Continue to next waypoint", for: .normal)
     button.addTarget(self, action: #selector(continueToNextWaypoint), for: .touchUpInside)
     button.translatesAutoresizingMaskIntoConstraints = false
@@ -235,8 +237,8 @@ class NavigationUIOptionsViewController: BaseSampleViewController {
     // Clear previous destinations and set the new destinations.
     let navigator = mapView.navigator
     navigator?.clearDestinations()
-    navigator?.setDestinations(waypoints) { routeStatus in
-      self.handleRouteCallback(with: routeStatus)
+    navigator?.setDestinations(waypoints) { routeDescription, error in
+      self.handleRouteCallback(with: routeDescription, error: error)
     }
   }
 
@@ -421,25 +423,6 @@ class NavigationUIOptionsViewController: BaseSampleViewController {
 
   // MARK: - Private helpers
 
-  /// Handles a route response with the given success or failure status.
-  private func handleRouteCallback(with routeStatus: GMSRouteStatus) {
-    guard routeStatus == .OK else {
-      // Show an error dialog to describe the failure.
-      showErrorMessage(title: "Route failed", message: routeStatus.description)
-      return
-    }
-  }
-
-  /// Shows an error alert.
-  ///
-  /// - Note: This is not normally the best way to handle problems, but is used here for
-  /// demonstration purposes.
-  private func showErrorMessage(title: String, message: String?) {
-    let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
-    alertController.addAction(UIAlertAction(title: "OK", style: .default))
-    present(alertController, animated: true)
-  }
-
   /// Updates `waypointInformationView` by getting the remaining time and distance for the waypoints
   /// and passing it to `waypointInformationView`.
   private func updateWaypointInformationView() {
@@ -606,7 +589,7 @@ extension NavigationUIOptionsViewController: GMSNavigatorListener {
 
 // MARK: - Other extensions
 
-extension GMSNavigationCameraMode: CaseIterable, CustomStringConvertible {
+extension GMSNavigationCameraMode: @retroactive CaseIterable, @retroactive CustomStringConvertible {
   public static var allCases: [GMSNavigationCameraMode] {
     return [.free, .following, .overview]
   }
@@ -625,7 +608,7 @@ extension GMSNavigationCameraMode: CaseIterable, CustomStringConvertible {
   }
 }
 
-extension GMSNavigationCameraPerspective: CaseIterable, CustomStringConvertible {
+extension GMSNavigationCameraPerspective: @retroactive CaseIterable, @retroactive CustomStringConvertible {
   public static var allCases: [GMSNavigationCameraPerspective] {
     return [.tilted, .topDownNorthUp, .topDownHeadingUp]
   }
@@ -644,7 +627,7 @@ extension GMSNavigationCameraPerspective: CaseIterable, CustomStringConvertible 
   }
 }
 
-extension GMSMapViewType: CaseIterable, CustomStringConvertible {
+extension GMSMapViewType: @retroactive CaseIterable, @retroactive CustomStringConvertible {
   public static var allCases: [GMSMapViewType] {
     return [.normal, .satellite, .terrain, .hybrid]
   }

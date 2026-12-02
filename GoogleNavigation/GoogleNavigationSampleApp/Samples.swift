@@ -54,7 +54,7 @@ enum Samples {
         viewControllerClass: NavigationSessionViewController.self, title: "Navigation Session"),
     ]
 
-    var sections = [
+    let sections = [
       Section(name: "Navigation", samples: navigationSamples)
     ]
 

@@ -36,7 +36,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     master.navigationBar.scrollEdgeAppearance = navBarAppearance
 
     let splitViewController = UISplitViewController()
-    splitViewController.preferredDisplayMode = .allVisible
+    splitViewController.preferredDisplayMode = .oneBesideSecondary
     splitViewController.viewControllers = [master]
 
     window?.rootViewController = splitViewController
@@ -54,7 +54,7 @@ extension SceneDelegate: CPTemplateApplicationSceneDelegate, CPInterfaceControll
     carPlayInterfaceController?.delegate = self
     let applicationSceneController =
       CarPlayApplicationSceneInformationController.makeInformationTemplate(window: window)
-    carPlayInterfaceController?.setRootTemplate(applicationSceneController, animated: false)
+    carPlayInterfaceController?.setRootTemplate(applicationSceneController, animated: false) { _, _ in }
   }
 
 }

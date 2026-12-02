@@ -146,23 +146,20 @@ class SideOfRoadViewController: BaseSampleViewController {
       at: CLLocationCoordinate2D(latitude: 37.423620, longitude: -122.091703))
     let waypoints: [GMSNavigationWaypoint] = options[travelIDControl.selectedSegmentIndex].waypoints
     mapView.navigator?.clearDestinations()
-    mapView.navigator?.setDestinations(waypoints) { [weak self] (routeStatus) in
-      guard let self = self else { return }
-      if routeStatus == .OK {
-        self.mapView.cameraMode = .overview
-        self.mapView.navigator?.isGuidanceActive = true
-        self.mapView.locationSimulator?.simulateLocationsAlongExistingRoute()
-        self.mapView.locationSimulator?.isPaused = true
-        self.navigationItem.rightBarButtonItem?.isEnabled = true
-      } else {
-        // Show an error dialog to describe the failure.
-        let message = routeStatus.description
-        let alertController = UIAlertController(
-          title: "Route failed", message: message, preferredStyle: .alert)
-        let defaultAction = UIAlertAction(title: "OK", style: .default)
-        alertController.addAction(defaultAction)
-        self.present(alertController, animated: true)
-      }
+    mapView.navigator?.setDestinations(waypoints) { [weak self] routeDescription, error in
+      self?.handleRouteCallback(with: routeDescription, error: error)
     }
+  }
+  
+  override func handleRouteCallback(with routeDescription: (any NavigationRouteDescription)?, error: (any Error)?) {
+    if routeDescription?.routeStatus == .OK {
+      self.mapView.cameraMode = .overview
+      self.mapView.navigator?.isGuidanceActive = true
+      self.mapView.locationSimulator?.simulateLocationsAlongExistingRoute()
+      self.mapView.locationSimulator?.isPaused = true
+      self.navigationItem.rightBarButtonItem?.isEnabled = true
+      return
+    }
+    super.handleRouteCallback(with: routeDescription, error: error)
   }
 }
