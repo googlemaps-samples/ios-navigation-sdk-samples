@@ -28,6 +28,13 @@ class SampleListViewController: UITableViewController {
       "Navigation SDK Demos", comment: "Navigation SDK Demos")
     tableView.register(
       UITableViewCell.self, forCellReuseIdentifier: SampleListViewController.sampleCellIdentifier)
+    locationManager.delegate = self
+  }
+
+  override func viewWillAppear(_ animated: Bool) {
+    super.viewWillAppear(animated)
+    // Samples may hide the shared navigation bar (e.g. a fullscreen mode), so always show it here.
+    navigationController?.setNavigationBarHidden(false, animated: animated)
   }
 
   // MARK: - Override UITableViewDataSource
@@ -117,15 +124,11 @@ class SampleListViewController: UITableViewController {
     }
   }
 
-  /// Loads and presents the view controller associated with the given `sample`.
+  /// Loads and pushes the view controller associated with the given `sample`.
   private func load(_ sample: Sample) {
     let viewController = sample.viewController
     viewController.title = sample.title
-    let detail = UINavigationController(rootViewController: viewController)
-    detail.navigationBar.isTranslucent = false
-    viewController.navigationItem.leftItemsSupplementBackButton = true
-    viewController.navigationItem.leftBarButtonItem = splitViewController?.displayModeButtonItem
-    showDetailViewController(detail, sender: self)
+    navigationController?.pushViewController(viewController, animated: true)
   }
 
   /// Prints an error message if the given authorization status is .denied or .restricted because
@@ -149,10 +152,7 @@ class SampleListViewController: UITableViewController {
 }
 
 extension SampleListViewController: CLLocationManagerDelegate {
-  func locationManager(
-    _ manager: CLLocationManager,
-    didChangeAuthorization status: CLAuthorizationStatus
-  ) {
-    logIfLocationStatusNotAuthorized(status)
+  func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+    logIfLocationStatusNotAuthorized(manager.authorizationStatus)
   }
 }
