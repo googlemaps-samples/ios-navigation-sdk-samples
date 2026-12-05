@@ -190,7 +190,7 @@ class NavigationSessionViewController: BaseSampleViewController {
   }
 
   override func viewWillDisappear(_ animated: Bool) {
-    super.viewWillAppear(animated)
+    super.viewWillDisappear(animated)
     stopNavigation()
   }
 
