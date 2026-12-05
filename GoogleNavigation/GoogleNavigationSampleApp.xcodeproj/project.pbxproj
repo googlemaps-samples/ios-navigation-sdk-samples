@@ -26,6 +26,7 @@
 		275D22C930BE420100B0F0C8 /* BaseSampleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22AB30BE420100B0F0C8 /* BaseSampleViewController.swift */; };
 		275D22CA30BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22A630BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift */; };
 		275D22CB30BE420100B0F0C8 /* SDKDemoAPIKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B930BE420100B0F0C8 /* SDKDemoAPIKey.swift */; };
+		275D22CD30BE420100B0F0C8 /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22CC30BE420100B0F0C8 /* CarPlaySceneDelegate.swift */; };
 		3A92A5973B714428EFD75CBE /* sdkdemos_icon-72@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 17C85CE7271EB1D14BFD7782 /* sdkdemos_icon-72@2x.png */; };
 		49D133D6F625195FC8521780 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5CE5E48DA228BB59860ACE23 /* UIKit.framework */; };
 		629711051AE66BD0F8D5D108 /* sdkdemos_icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 821EB50DDBB1FEB45F54B146 /* sdkdemos_icon@2x.png */; };
@@ -53,6 +54,7 @@
 		275D22B730BE420100B0F0C8 /* Samples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Samples.swift; sourceTree = "<group>"; };
 		275D22B830BE420100B0F0C8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		275D22B930BE420100B0F0C8 /* SDKDemoAPIKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDKDemoAPIKey.swift; sourceTree = "<group>"; };
+		275D22CC30BE420100B0F0C8 /* CarPlaySceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlaySceneDelegate.swift; sourceTree = "<group>"; };
 		5CE5E48DA228BB59860ACE23 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		7AED462B824D8CF459C3A820 /* GoogleNavigationSampleApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GoogleNavigationSampleApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		821EB50DDBB1FEB45F54B146 /* sdkdemos_icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sdkdemos_icon@2x.png"; sourceTree = "<group>"; };
@@ -86,6 +88,7 @@
 			isa = PBXGroup;
 			children = (
 				275D22A630BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift */,
+				275D22CC30BE420100B0F0C8 /* CarPlaySceneDelegate.swift */,
 			);
 			path = CarPlay;
 			sourceTree = "<group>";
@@ -247,6 +250,7 @@
 				275D22C930BE420100B0F0C8 /* BaseSampleViewController.swift in Sources */,
 				275D22CA30BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift in Sources */,
 				275D22CB30BE420100B0F0C8 /* SDKDemoAPIKey.swift in Sources */,
+				275D22CD30BE420100B0F0C8 /* CarPlaySceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
