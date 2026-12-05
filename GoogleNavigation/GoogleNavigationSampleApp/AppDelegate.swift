@@ -14,6 +14,11 @@
 import GoogleNavigation
 import UIKit
 
+/// The application delegate.
+///
+/// The app uses the scene-based life cycle: UI setup happens in `SceneDelegate` (for the main
+/// window) and `CarPlaySceneDelegate` (for CarPlay), both of which are declared in the
+/// `UIApplicationSceneManifest` in Info.plist. This delegate only handles process-wide setup.
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
   func application(
@@ -22,17 +27,5 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
   ) -> Bool {
     GMSServices.provideAPIKey(apiKey)
     return true
-  }
-
-  // MARK: UISceneSession Lifecycle
-
-  func application(
-    _ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession,
-    options: UIScene.ConnectionOptions
-  ) -> UISceneConfiguration {
-    let config = UISceneConfiguration(
-      name: "Default configuration", sessionRole: connectingSceneSession.role)
-    config.delegateClass = SceneDelegate.self
-    return config
   }
 }

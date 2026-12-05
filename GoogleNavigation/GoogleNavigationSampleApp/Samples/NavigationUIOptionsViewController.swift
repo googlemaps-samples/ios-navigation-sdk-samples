@@ -82,6 +82,16 @@ class NavigationUIOptionsViewController: BaseSampleViewController {
   /// Displays waypoint information
   private var waypointInformationView: WaypointInformationView?
 
+  /// Whether fullscreen mode, which hides the navigation bar, is on.
+  private var isFullscreen = false
+
+  override func viewWillAppear(_ animated: Bool) {
+    super.viewWillAppear(animated)
+    // The navigation controller is shared with other view controllers that may show the navigation
+    // bar, e.g. the sample list during a cancelled interactive pop, so re-apply fullscreen mode.
+    navigationController?.setNavigationBarHidden(isFullscreen, animated: animated)
+  }
+
   override func viewDidLoad() {
     // The menu is not an overlay for this sample so it doesn't obscure any of the UI to better see
     // the changes. Must be set before calling `super.viewDidLoad()` since the menu is initialzed in
@@ -406,7 +416,8 @@ class NavigationUIOptionsViewController: BaseSampleViewController {
 
   /// Updates the navigation bar for fullscreen.
   @objc private func fullscreenSwitchDidUpdate(_ sender: UISwitch) {
-    navigationController?.setNavigationBarHidden(sender.isOn, animated: true)
+    isFullscreen = sender.isOn
+    navigationController?.setNavigationBarHidden(isFullscreen, animated: true)
   }
 
   /// Adds/removes a custom header accessory view.

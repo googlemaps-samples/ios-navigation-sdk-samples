@@ -244,8 +244,8 @@ class BaseSampleViewController: UIViewController {
         min(viewDimension * Constants.maximumMenuExpansionFactor, controlsDimension))
     }
 
-    if UIScreen.main.traitCollection.horizontalSizeClass == .compact
-      && UIScreen.main.traitCollection.verticalSizeClass == .regular
+    if traitCollection.horizontalSizeClass == .compact
+      && traitCollection.verticalSizeClass == .regular
     {
       guard scrollView.frame.height < controls.frame.height else { return }
       let viewHeight = view.frame.height

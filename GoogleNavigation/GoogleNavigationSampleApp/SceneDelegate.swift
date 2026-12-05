@@ -11,50 +11,40 @@
 /// ANY KIND, either express or implied. See the License for the specific language governing
 /// permissions and limitations under the License.
 
-import CarPlay
 import UIKit
 
+/// The scene delegate for the app's main window on iPhone and iPad.
+///
+/// This class is referenced by name from the `UIApplicationSceneManifest` in Info.plist. The
+/// explicit Objective-C name keeps that reference independent of the Swift module name, which
+/// differs between the Xcode and Blaze builds.
+@objc(SceneDelegate)
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
   var window: UIWindow?
-  var carPlayInterfaceController: CPInterfaceController?
 
   func scene(
     _ scene: UIScene, willConnectTo session: UISceneSession,
     options connectionOptions: UIScene.ConnectionOptions
   ) {
-    guard let scene = scene as? UIWindowScene else { return }
-    window = .init(windowScene: scene)
+    guard let windowScene = scene as? UIWindowScene else { return }
 
-    let sampleListViewController = SampleListViewController()
-    let master = UINavigationController(rootViewController: sampleListViewController)
-    master.navigationBar.isTranslucent = false
+    let navigationController = UINavigationController(
+      rootViewController: SampleListViewController())
+    navigationController.navigationBar.isTranslucent = false
+    // With an opaque navigation bar, content is laid out below the bar, so whatever sits behind the
+    // bar (the navigation controller's view, then the window) shows through it. Neither has a
+    // background color by default, which renders as black.
+    navigationController.view.backgroundColor = .systemBackground
 
     let navBarAppearance = UINavigationBarAppearance()
     navBarAppearance.configureWithDefaultBackground()
-    master.navigationBar.standardAppearance = navBarAppearance
-    master.navigationBar.scrollEdgeAppearance = navBarAppearance
+    navigationController.navigationBar.standardAppearance = navBarAppearance
+    navigationController.navigationBar.scrollEdgeAppearance = navBarAppearance
 
-    let splitViewController = UISplitViewController()
-    splitViewController.preferredDisplayMode = .oneBesideSecondary
-    splitViewController.viewControllers = [master]
-
-    window?.rootViewController = splitViewController
-    window?.makeKeyAndVisible()
+    let window = UIWindow(windowScene: windowScene)
+    window.rootViewController = navigationController
+    window.makeKeyAndVisible()
+    self.window = window
   }
-}
-
-extension SceneDelegate: CPTemplateApplicationSceneDelegate, CPInterfaceControllerDelegate {
-
-  func templateApplicationScene(
-    _ templateApplicationScene: CPTemplateApplicationScene,
-    didConnect interfaceController: CPInterfaceController, to window: CPWindow
-  ) {
-    carPlayInterfaceController = interfaceController
-    carPlayInterfaceController?.delegate = self
-    let applicationSceneController =
-      CarPlayApplicationSceneInformationController.makeInformationTemplate(window: window)
-    carPlayInterfaceController?.setRootTemplate(applicationSceneController, animated: false) { _, _ in }
-  }
-
 }
