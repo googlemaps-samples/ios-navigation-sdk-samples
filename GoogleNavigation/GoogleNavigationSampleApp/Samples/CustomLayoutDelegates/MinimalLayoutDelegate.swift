@@ -32,17 +32,19 @@ import UIKit
     super.init()
   }
 
-  var navigationReadyElements: NavigationUIElements?
-  var activeGuidanceElements: NavigationUIElements?
+  private var navigationReadyElements: NavigationUIElements?
+  private var activeGuidanceElements: NavigationUIElements?
   /// Constraints that should be included in both navigation ready and active guidance states.
-  var allModeConstraints: [NSLayoutConstraint] = []
-  var promptBottomConstraint: NSLayoutConstraint?
+  private var allModeConstraints: [NSLayoutConstraint] = []
+  private var promptBottomConstraint: NSLayoutConstraint?
 
   /// This layout guide defines the bottom of the map content area. It will be above the
   /// bottom sheet and above the prompt if one is currently displayed.
-  lazy var mapContentsBottomGuide: UILayoutGuide = {
+  private lazy var mapContentsBottomGuide: UILayoutGuide = {
     let layoutGuide = UILayoutGuide()
-    layoutGuide.identifier = "mapContentsBottomLayoutGuide"
+    #if DEBUG
+      layoutGuide.identifier = "mapContentsBottomLayoutGuide"
+    #endif  // DEBUG
     return layoutGuide
   }()
 

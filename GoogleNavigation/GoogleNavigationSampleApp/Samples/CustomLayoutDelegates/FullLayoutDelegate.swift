@@ -55,7 +55,7 @@ import UIKit
     }
   }
   
-  var navigationReadyElements: NavigationUIElements?
+  private var navigationReadyElements: NavigationUIElements?
   private var activeGuidanceUIElements: ActiveGuidanceUIElements?
   private let mapContentsBottomGuide: UILayoutGuide = {
     let guide = UILayoutGuide()
@@ -183,7 +183,12 @@ import UIKit
       newState.tripProgressBar.bottomAnchor.constraint(
         equalTo: newState.speedWidget.topAnchor,
         constant: -NavigationStyleValues.headerTopPadding
-      ).withIdentifier("activeGuidance.tripProgressBar.bottom"),
+      ).withIdentifier("activeGuidance.tripProgressBar.bottom.toSpeedWidget"),
+      // Add a low-priority constraint to cover the case where the speed widget is hidden.
+      newState.tripProgressBar.bottomAnchor.constraint(
+        equalTo: newState.googleLogo.topAnchor)
+      .withIdentifier("activeGuidance.tripProgressBar.bottom.toGoogleLogo")
+      .withPriority(.defaultLow),
     ]
     
     // Speed widget constraints (managed dynamically based on available height).
