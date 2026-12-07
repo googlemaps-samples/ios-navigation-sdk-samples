@@ -16,9 +16,7 @@ import UIKit
 
 /// The scene delegate for the app's CarPlay scene.
 ///
-/// This class is referenced by name from the `UIApplicationSceneManifest` in Info.plist. The
-/// explicit Objective-C name keeps that reference independent of the Swift module name, which
-/// differs between the Xcode and Blaze builds.
+/// This class is referenced by name from the `UIApplicationSceneManifest` in Info.plist.
 @objc(CarPlaySceneDelegate)
 class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
 

@@ -13,11 +13,22 @@
 
 import UIKit
 
+/// A Navigation Controller that lets the topmost VC control available orientations.
+class OrientationNavigationController: UINavigationController {
+  override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+    guard let topViewController else { return .all }
+    return topViewController.supportedInterfaceOrientations
+  }
+
+  override var preferredInterfaceOrientationForPresentation: UIInterfaceOrientation {
+    guard let topViewController else { return .portrait }
+    return topViewController.preferredInterfaceOrientationForPresentation
+  }
+}
+
 /// The scene delegate for the app's main window on iPhone and iPad.
 ///
-/// This class is referenced by name from the `UIApplicationSceneManifest` in Info.plist. The
-/// explicit Objective-C name keeps that reference independent of the Swift module name, which
-/// differs between the Xcode and Blaze builds.
+/// This class is referenced by name from the `UIApplicationSceneManifest` in Info.plist.
 @objc(SceneDelegate)
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -29,7 +40,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   ) {
     guard let windowScene = scene as? UIWindowScene else { return }
 
-    let navigationController = UINavigationController(
+    let navigationController = OrientationNavigationController(
       rootViewController: SampleListViewController())
     navigationController.navigationBar.isTranslucent = false
     // With an opaque navigation bar, content is laid out below the bar, so whatever sits behind the

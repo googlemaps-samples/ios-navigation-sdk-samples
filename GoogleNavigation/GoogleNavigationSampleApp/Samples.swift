@@ -15,7 +15,7 @@ import UIKit
 
 /// A sample that will be used to demonstrate functionality of the SDK.
 struct Sample {
-  typealias ViewControllerProvider = () -> UIViewController
+  typealias ViewControllerProvider = @MainActor () -> UIViewController
   let provider: ViewControllerProvider
   let title: String
 
@@ -29,7 +29,7 @@ struct Sample {
     self.title = title
   }
 
-  var viewController: UIViewController {
+  @MainActor var viewController: UIViewController {
     provider()
   }
 }
@@ -55,7 +55,15 @@ enum Samples {
     ]
 
     let sections = [
-      Section(name: "Navigation", samples: navigationSamples)
+      Section(name: "Navigation", samples: navigationSamples),
+      Section(name: "Custom Layout Delegates", samples:[
+        Sample(title: "Minimal", provider: {
+          BasicNavigationViewController(customLayoutDelegate: MinimalLayoutDelegate())
+        }),
+        Sample(title: "Full", provider: {
+          BasicNavigationViewController(customLayoutDelegate: FullLayoutDelegate())
+        }),
+      ])
     ]
 
     return sections

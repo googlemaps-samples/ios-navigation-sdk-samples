@@ -27,6 +27,12 @@
 		275D22CA30BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22A630BE420100B0F0C8 /* CarPlayApplicationSceneInformationController.swift */; };
 		275D22CB30BE420100B0F0C8 /* SDKDemoAPIKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22B930BE420100B0F0C8 /* SDKDemoAPIKey.swift */; };
 		275D22CD30BE420100B0F0C8 /* CarPlaySceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275D22CC30BE420100B0F0C8 /* CarPlaySceneDelegate.swift */; };
+		275F991B30C72D3500D587B1 /* ViewAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275F991930C72D3500D587B1 /* ViewAnimator.swift */; };
+		275F991C30C72D3500D587B1 /* UIKitViewAnimator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275F991830C72D3500D587B1 /* UIKitViewAnimator.swift */; };
+		275F991D30C72D3500D587B1 /* LayoutDelegateHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275F991530C72D3500D587B1 /* LayoutDelegateHelpers.swift */; };
+		275F991E30C72D3500D587B1 /* SampleLayoutDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275F991730C72D3500D587B1 /* SampleLayoutDelegate.swift */; };
+		275F991F30C72D3500D587B1 /* MinimalLayoutDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275F991630C72D3500D587B1 /* MinimalLayoutDelegate.swift */; };
+		275F992130C72EDE00D587B1 /* FullLayoutDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 275F992030C72EDE00D587B1 /* FullLayoutDelegate.swift */; };
 		3A92A5973B714428EFD75CBE /* sdkdemos_icon-72@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 17C85CE7271EB1D14BFD7782 /* sdkdemos_icon-72@2x.png */; };
 		49D133D6F625195FC8521780 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5CE5E48DA228BB59860ACE23 /* UIKit.framework */; };
 		629711051AE66BD0F8D5D108 /* sdkdemos_icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 821EB50DDBB1FEB45F54B146 /* sdkdemos_icon@2x.png */; };
@@ -55,6 +61,12 @@
 		275D22B830BE420100B0F0C8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		275D22B930BE420100B0F0C8 /* SDKDemoAPIKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDKDemoAPIKey.swift; sourceTree = "<group>"; };
 		275D22CC30BE420100B0F0C8 /* CarPlaySceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarPlaySceneDelegate.swift; sourceTree = "<group>"; };
+		275F991530C72D3500D587B1 /* LayoutDelegateHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LayoutDelegateHelpers.swift; sourceTree = "<group>"; };
+		275F991630C72D3500D587B1 /* MinimalLayoutDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinimalLayoutDelegate.swift; sourceTree = "<group>"; };
+		275F991730C72D3500D587B1 /* SampleLayoutDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleLayoutDelegate.swift; sourceTree = "<group>"; };
+		275F991830C72D3500D587B1 /* UIKitViewAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIKitViewAnimator.swift; sourceTree = "<group>"; };
+		275F991930C72D3500D587B1 /* ViewAnimator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewAnimator.swift; sourceTree = "<group>"; };
+		275F992030C72EDE00D587B1 /* FullLayoutDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullLayoutDelegate.swift; sourceTree = "<group>"; };
 		5CE5E48DA228BB59860ACE23 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		7AED462B824D8CF459C3A820 /* GoogleNavigationSampleApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GoogleNavigationSampleApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		821EB50DDBB1FEB45F54B146 /* sdkdemos_icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sdkdemos_icon@2x.png"; sourceTree = "<group>"; };
@@ -104,6 +116,7 @@
 		275D22B630BE420100B0F0C8 /* Samples */ = {
 			isa = PBXGroup;
 			children = (
+				275F991A30C72D3500D587B1 /* CustomLayoutDelegates */,
 				275D22AA30BE420100B0F0C8 /* Utils */,
 				275D22AB30BE420100B0F0C8 /* BaseSampleViewController.swift */,
 				275D22AC30BE420100B0F0C8 /* BasicNavigationViewController.swift */,
@@ -118,6 +131,19 @@
 				275D22B530BE420100B0F0C8 /* StopoverViewController.swift */,
 			);
 			path = Samples;
+			sourceTree = "<group>";
+		};
+		275F991A30C72D3500D587B1 /* CustomLayoutDelegates */ = {
+			isa = PBXGroup;
+			children = (
+				275F992030C72EDE00D587B1 /* FullLayoutDelegate.swift */,
+				275F991530C72D3500D587B1 /* LayoutDelegateHelpers.swift */,
+				275F991630C72D3500D587B1 /* MinimalLayoutDelegate.swift */,
+				275F991730C72D3500D587B1 /* SampleLayoutDelegate.swift */,
+				275F991830C72D3500D587B1 /* UIKitViewAnimator.swift */,
+				275F991930C72D3500D587B1 /* ViewAnimator.swift */,
+			);
+			path = CustomLayoutDelegates;
 			sourceTree = "<group>";
 		};
 		77AB0A863C92B414E22C212E /* Products */ = {
@@ -245,6 +271,12 @@
 				275D22C430BE420100B0F0C8 /* StopoverViewController.swift in Sources */,
 				275D22C530BE420100B0F0C8 /* MenuUIHelpers.swift in Sources */,
 				275D22C630BE420100B0F0C8 /* NavigationUIOptionsViewController.swift in Sources */,
+				275F991B30C72D3500D587B1 /* ViewAnimator.swift in Sources */,
+				275F991C30C72D3500D587B1 /* UIKitViewAnimator.swift in Sources */,
+				275F991D30C72D3500D587B1 /* LayoutDelegateHelpers.swift in Sources */,
+				275F991E30C72D3500D587B1 /* SampleLayoutDelegate.swift in Sources */,
+				275F991F30C72D3500D587B1 /* MinimalLayoutDelegate.swift in Sources */,
+				275F992130C72EDE00D587B1 /* FullLayoutDelegate.swift in Sources */,
 				275D22C730BE420100B0F0C8 /* NavDemoSwitch.swift in Sources */,
 				275D22C830BE420100B0F0C8 /* BasicNavigationViewController.swift in Sources */,
 				275D22C930BE420100B0F0C8 /* BaseSampleViewController.swift in Sources */,
