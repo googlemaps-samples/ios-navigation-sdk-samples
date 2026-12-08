@@ -63,6 +63,12 @@ enum Samples {
         Sample(title: "Full", provider: {
           BasicNavigationViewController(customLayoutDelegate: FullLayoutDelegate())
         }),
+        Sample(title: "Bottom Sheet", provider: {
+          BasicNavigationViewController(customLayoutDelegate: BottomSheetLayoutDelegate())
+        }),
+        Sample(title: "Bottom Sheet Landscape", provider: {
+          BasicNavigationViewController(customLayoutDelegate: BottomSheetLandscapeLayoutDelegate())
+        }),
       ])
     ]
 
