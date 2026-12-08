@@ -15,6 +15,8 @@ import GoogleNavigation
 import UIKit
 
 class BasicNavigationViewController: UIViewController {
+  /// The custom layout delegate in use, if any.
+  private let customLayoutDelegate: (NavigationLayoutDelegate & SampleLayoutDelegate)?
 
   private enum ViewConstants {
     static let instructionsLabelHeight: CGFloat = 40
@@ -29,9 +31,38 @@ class BasicNavigationViewController: UIViewController {
       image: .init(systemName: "stop.fill"), style: .plain, target: self,
       action: #selector(stopNavigation))
   }()
+  
+  convenience init() {
+    self.init(customLayoutDelegate: nil)
+  }
+  
+  convenience required init?(coder: NSCoder) {
+    fatalError("Use init() or init(customLayoutDelegate:)")
+  }
+
+  public init(customLayoutDelegate: (NavigationLayoutDelegate & SampleLayoutDelegate)? = nil) {
+    self.customLayoutDelegate = customLayoutDelegate
+    super.init(nibName: nil, bundle: nil)
+  }
+
+  override open var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+    return customLayoutDelegate?.supportedInterfaceOrientations ?? super.supportedInterfaceOrientations
+  }
+
+  override open var preferredInterfaceOrientationForPresentation: UIInterfaceOrientation {
+    return customLayoutDelegate?.preferredInterfaceOrientationForPresentation
+      ?? super.preferredInterfaceOrientationForPresentation
+  }
 
   private lazy var mapView: GMSMapView = {
     let mapView = GMSMapView()
+    if (customLayoutDelegate != nil) {
+      do {
+        try mapView.setLayoutDelegate(customLayoutDelegate)
+      } catch {
+        print("Could not set custom layout delegate.")
+      }
+    }
     mapView.isNavigationEnabled = true
     mapView.settings.compassButton = true
     mapView.delegate = self
