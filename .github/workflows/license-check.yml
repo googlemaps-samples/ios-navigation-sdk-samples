@@ -6,28 +6,28 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   license-check:
     name: Verify License Headers
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7.1.0 # v5.3.0
         with:
           go-version: 'stable'
 
       - name: Run Standard License Check
         shell: bash
         run: |
-          # Checks that all allowlisted files have an Apache license & copyright notice
-          # without forcing the copyright holder to be "Google LLC".
           git ls-files '*.swift' '*.h' '*.m' | xargs go run github.com/google/addlicense@latest \
             -check \
             -l apache
-
 
