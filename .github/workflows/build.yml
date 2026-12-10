@@ -25,6 +25,10 @@ on:
         - cron: '0 22 * * *'
     workflow_dispatch:
 
+# Explicit least-privilege permissions required by Zizmor
+permissions:
+  contents: read
+
 jobs:
     build-GoogleNavigationDemos:
         runs-on: macos-latest
