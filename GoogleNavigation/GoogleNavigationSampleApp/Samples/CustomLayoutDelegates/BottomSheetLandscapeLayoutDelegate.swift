@@ -496,6 +496,9 @@ public final class BottomSheetLandscapeLayoutDelegate: NSObject, NavigationLayou
 
     if let guidanceElements = activeGuidanceElements {
       guidanceElements.activate(isWideMode: isWideMode)
+      if currentPrompt != nil {
+        NSLayoutConstraint.activate(promptConstraints)
+      }
       guidanceElements.bottomSheetTopConstraint(isWideMode: isWideMode).constant = targetDetent
     } else if let readyElements = navigationReadyElements {
       readyElements.activate(isWideMode: isWideMode)
