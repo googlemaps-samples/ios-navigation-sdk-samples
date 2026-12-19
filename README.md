@@ -7,7 +7,7 @@ This repository contains sample code for use with the Google Navigation SDK for 
 ## Requirements
 
 Before starting, please note that these demos are directed towards a technical
-audience. You'll also need Xcode 15.0 or later. If you're new to the API, please read the Introduction section of the Google Navigation API for iOS documentation -  https://developers.google.com/maps/documentation/navigation/ios-sdk
+audience. You'll also need Xcode 16.0 or later (iOS 17.6+ deployment target). If you're new to the API, please read the Introduction section of the Google Navigation API for iOS documentation - https://developers.google.com/maps/documentation/navigation/ios-sdk
 
 ## Installation
 
@@ -18,7 +18,7 @@ $ cd GoogleNavigation
 $ open GoogleNavigationSampleApp.xcodeproj
 ```
 
-You will need to add an API Key to `GoogleNavigation/GoogleNavigationSampleApp/Swift/SDKDemoAPIKey.swift`. Please see the
+You will need to add an API Key to `GoogleNavigation/GoogleNavigationSampleApp/SDKDemoAPIKey.swift`. Please see the
 [documentation](https://developers.google.com/maps/documentation/navigation/ios-sdk/get-api-key)
 for details on how to get an API Key.
 

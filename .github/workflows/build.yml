@@ -32,22 +32,72 @@ permissions:
 jobs:
     build-GoogleNavigationDemos:
         runs-on: macos-latest
-    
+
         steps:
         - name: Checkout repository
           uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
           with:
             persist-credentials: false
-    
-        - name: Build project
+
+        - name: Cache Swift packages
+          uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
+          with:
+            path: .build/SourcePackages
+            key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved', '**/project.pbxproj') }}
+            restore-keys: |
+              ${{ runner.os }}-spm-
+
+        - name: Build project (Debug & Release)
+          shell: bash
           run: |
+            set -euo pipefail
+
             echo "Replacing #error for API key"
             sed -i .prev '/#error/'d GoogleNavigation/GoogleNavigationSampleApp/SDKDemoAPIKey.swift
-    
-            echo "Building"
-            xcodebuild -project GoogleNavigation/GoogleNavigationSampleApp.xcodeproj \
-            -scheme GoogleNavigationSampleApp \
-            -destination 'platform=iOS Simulator,OS=17.4,name=iPhone 15' build | xcpretty
+
+            SIMULATOR_ID=$(xcrun simctl list -j devices available | python3 -c "
+            import json, re, sys
+            data = json.load(sys.stdin)
+            candidates = []
+            for runtime, devices in data.get('devices', {}).items():
+                m = re.search(r'iOS-(\d+)-(\d+)', runtime)
+                if not m:
+                    continue
+                ver = (int(m.group(1)), int(m.group(2)))
+                if ver < (17, 6):
+                    continue
+                for d in devices:
+                    if d.get('isAvailable') and 'iPhone' in d.get('name', ''):
+                        candidates.append((ver, d['name'], d['udid']))
+            candidates.sort(reverse=True)
+            if not candidates:
+                sys.exit('No available iPhone simulator with iOS >= 17.6')
+            print(candidates[0][2])
+            ")
+            echo "Selected simulator UDID: ${SIMULATOR_ID}"
+
+            for CONFIG in Debug Release; do
+              echo "Building (${CONFIG})"
+              if command -v xcpretty >/dev/null 2>&1; then
+                xcodebuild \
+                  -project GoogleNavigation/GoogleNavigationSampleApp.xcodeproj \
+                  -scheme GoogleNavigationSampleApp \
+                  -configuration "${CONFIG}" \
+                  -destination "platform=iOS Simulator,id=${SIMULATOR_ID}" \
+                  -clonedSourcePackagesDirPath .build/SourcePackages \
+                  CODE_SIGNING_ALLOWED=NO \
+                  build | xcpretty
+              else
+                xcodebuild \
+                  -project GoogleNavigation/GoogleNavigationSampleApp.xcodeproj \
+                  -scheme GoogleNavigationSampleApp \
+                  -configuration "${CONFIG}" \
+                  -destination "platform=iOS Simulator,id=${SIMULATOR_ID}" \
+                  -clonedSourcePackagesDirPath .build/SourcePackages \
+                  CODE_SIGNING_ALLOWED=NO \
+                  build
+              fi
+            done
   
     test: # used as required status check
       runs-on: ubuntu-latest

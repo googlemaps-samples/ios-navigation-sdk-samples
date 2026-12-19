@@ -24,11 +24,9 @@ extension CACornerMask {
 /// A portrait-only layout delegate showing how to create an application-specific bottom sheet.
 @MainActor public final class BottomSheetLayoutDelegate: NSObject, NavigationLayoutDelegate {
   /// Duration of the animations that slide a prompt on and off of the screen.
-  /// TODO: b/564668323 - Maybe migrate to NavigationStyleValues?
   private static let promptAnimationDuration: TimeInterval = 0.4
 
   /// Duration of the animation that snaps the bottom sheet to a detent.
-  /// TODO: b/564668323 - Maybe migrate to NavigationStyleValues?
   private static let bottomSheetAnimationDuration: TimeInterval = 0.3
 
   /// Runs the view animations requested by this layout delegate.
