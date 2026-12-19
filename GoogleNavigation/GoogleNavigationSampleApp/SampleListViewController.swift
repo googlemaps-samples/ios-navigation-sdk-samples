@@ -40,7 +40,7 @@ class SampleListViewController: UITableViewController {
   // MARK: - Override UITableViewDataSource
 
   override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-    guard section <= sampleSections.count else {
+    guard section >= 0, section < sampleSections.count else {
       return 0
     }
     return sampleSections[section].samples.count
@@ -51,9 +51,9 @@ class SampleListViewController: UITableViewController {
   {
     let cell = tableView.dequeueReusableCell(
       withIdentifier: SampleListViewController.sampleCellIdentifier, for: indexPath)
-    if let sample = sample(at: indexPath) {
-      cell.textLabel?.text = sample.title
-    }
+    var configuration = cell.defaultContentConfiguration()
+    configuration.text = sample(at: indexPath)?.title
+    cell.contentConfiguration = configuration
     return cell
   }
 
@@ -63,7 +63,7 @@ class SampleListViewController: UITableViewController {
 
   override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String?
   {
-    guard section <= sampleSections.count else {
+    guard section >= 0, section < sampleSections.count else {
       return nil
     }
     return sampleSections[section].name
@@ -74,7 +74,7 @@ class SampleListViewController: UITableViewController {
   override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
     tableView.deselectRow(at: indexPath, animated: true)
     if let sample = sample(at: indexPath) {
-      loadSampleWithTermsAndAutorizationsRequest(sample)
+      loadSampleWithTermsAndAuthorizationsRequest(sample)
     }
   }
 
@@ -89,7 +89,7 @@ class SampleListViewController: UITableViewController {
   }
 
   /// Ensures terms and conditions have been accepted and if so loads the given `sample`.
-  private func loadSampleWithTermsAndAutorizationsRequest(_ sample: Sample) {
+  private func loadSampleWithTermsAndAuthorizationsRequest(_ sample: Sample) {
     // Show the terms and conditions.
     let options = GMSNavigationTermsAndConditionsOptions(companyName: SampleListViewController.companyName)
     GMSNavigationServices.showTermsAndConditionsDialogIfNeeded(with: options) { termsAccepted in

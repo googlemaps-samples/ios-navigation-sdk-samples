@@ -16,7 +16,7 @@ import UIKit
 
 class StopoverViewController: BaseSampleViewController {
 
-  /// Hard-coded example destination waypoints that can be used to demonstrate how the "vehcile
+  /// Hard-coded example destination waypoints that can be used to demonstrate how the "vehicle
   /// stopover" flag affects routes.
   private enum DestinationWaypoint: CaseIterable, CustomStringConvertible {
     case tunnel1

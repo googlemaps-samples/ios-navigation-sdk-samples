@@ -64,19 +64,19 @@ class SideOfRoadViewController: BaseSampleViewController {
       case .multiWaypoint:
         if let waypoint = GMSNavigationWaypoint(
           location: CLLocationCoordinate2D(latitude: 37.417399, longitude: -122.078371),
-          title: "Multi-wayoint 1", preferSameSideOfRoad: true)
+          title: "Multi-waypoint 1", preferSameSideOfRoad: true)
         {
           waypoints.append(waypoint)
         }
         if let waypoint = GMSNavigationWaypoint(
           location: CLLocationCoordinate2D(latitude: 37.407739, longitude: -122.094243),
-          title: "Multi-wayoint 2", preferSameSideOfRoad: true)
+          title: "Multi-waypoint 2", preferSameSideOfRoad: true)
         {
           waypoints.append(waypoint)
         }
         if let waypoint = GMSNavigationWaypoint(
           location: CLLocationCoordinate2D(latitude: 37.397747, longitude: -122.095886),
-          title: "Multi-wayoint 3", preferSameSideOfRoad: true)
+          title: "Multi-waypoint 3", preferSameSideOfRoad: true)
         {
           waypoints.append(waypoint)
         }

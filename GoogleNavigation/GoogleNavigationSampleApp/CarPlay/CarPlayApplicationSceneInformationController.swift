@@ -17,7 +17,7 @@ import GoogleNavigation
 
 class CarPlayApplicationSceneInformationController {
 
-  static func makeInformationTemplate(window: CPWindow) -> CPInformationTemplate {
+  static func makeInformationTemplate() -> CPInformationTemplate {
     let navSDKVersion = GMSNavigationServices.navSDKVersion()
     let versionItem = CPInformationItem(title: "Version", detail: navSDKVersion)
     let noMapExplanationItem = CPInformationItem(

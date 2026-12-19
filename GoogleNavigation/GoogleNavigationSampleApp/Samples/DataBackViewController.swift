@@ -73,21 +73,11 @@ class DataBackViewController: BaseSampleViewController {
   // MARK: - Use AsyncStream to update the current road snapped location label.
 
   private var roadSnappedLocationUpdateContinuation: AsyncStream<CLLocation>.Continuation?
+  private var roadSnappedLocationTask: Task<Void, Never>?
+  private var isObservingNavigation = false
 
   private lazy var roadSnappedLocationLabel: UILabel = {
-    // Create an AsyncStream and store the continuation to use in the delegate callback.
-    Task {
-      let locations = AsyncStream(CLLocation.self) { continuation in
-        roadSnappedLocationUpdateContinuation = continuation
-      }
-      for await location in locations {
-        roadSnappedLocationLabel.text = String(
-          format: "Road snapped location: (%.8f, %.8f)",
-          location.coordinate.latitude,
-          location.coordinate.longitude)
-      }
-    }
-    return MenuUIHelpers.makeLabel(text: "Road snapped location: (0, 0)", numberOfLines: 0)
+    MenuUIHelpers.makeLabel(text: "Road snapped location: (0, 0)", numberOfLines: 0)
   }()
 
   // MARK: - UIViewController methods.
@@ -95,14 +85,8 @@ class DataBackViewController: BaseSampleViewController {
   override func viewDidLoad() {
     super.viewDidLoad()
 
-    if let navigator = mapView.navigator,
-      let roadSnappedLocationProvider = mapView.roadSnappedLocationProvider
-    {
-      navigator.add(self)
-      roadSnappedLocationProvider.add(self)
-      roadSnappedLocationProvider.startUpdatingLocation()
-    } else {
-      // Normally there would be some fallback machansim in case the SDK fails to load.
+    if mapView.navigator == nil || mapView.roadSnappedLocationProvider == nil {
+      // Normally there would be some fallback mechanism in case the SDK fails to load.
       showErrorMessage(title: "SDK failure", message: "Google Navigation failed to load.")
     }
 
@@ -156,6 +140,65 @@ class DataBackViewController: BaseSampleViewController {
 
     // Add a label to display the current road snapped location.
     addMenuSubview(roadSnappedLocationLabel)
+  }
+
+  override func viewWillAppear(_ animated: Bool) {
+    super.viewWillAppear(animated)
+    startObservingNavigation()
+  }
+
+  override func viewWillDisappear(_ animated: Bool) {
+    super.viewWillDisappear(animated)
+    stopObservingNavigation()
+  }
+
+  deinit {
+    // Finish the stream and cancel the task so no suspended Task can outlive this controller.
+    roadSnappedLocationUpdateContinuation?.finish()
+    roadSnappedLocationTask?.cancel()
+    timeAndDistanceSubscriber?.cancel()
+  }
+
+  private func startObservingNavigation() {
+    guard !isObservingNavigation else { return }
+    isObservingNavigation = true
+
+    if let navigator = mapView.navigator,
+      let roadSnappedLocationProvider = mapView.roadSnappedLocationProvider
+    {
+      navigator.add(self)
+      roadSnappedLocationProvider.add(self)
+      roadSnappedLocationProvider.startUpdatingLocation()
+    }
+
+    // Use weak self so the AsyncStream loop does not form a retain cycle with the view controller.
+    let locations = AsyncStream(CLLocation.self) { [weak self] continuation in
+      self?.roadSnappedLocationUpdateContinuation = continuation
+    }
+    roadSnappedLocationTask = Task { @MainActor [weak self] in
+      for await location in locations {
+        guard let self else { break }
+        self.roadSnappedLocationLabel.text = String(
+          format: "Road snapped location: (%.8f, %.8f)",
+          location.coordinate.latitude,
+          location.coordinate.longitude)
+      }
+    }
+  }
+
+  private func stopObservingNavigation() {
+    guard isObservingNavigation else { return }
+    isObservingNavigation = false
+
+    // Detach SDK listeners and stop location updates so the controller can deallocate cleanly.
+    mapView.navigator?.remove(self)
+    mapView.roadSnappedLocationProvider?.remove(self)
+    mapView.roadSnappedLocationProvider?.stopUpdatingLocation()
+
+    roadSnappedLocationUpdateContinuation?.finish()
+    roadSnappedLocationUpdateContinuation = nil
+    roadSnappedLocationTask?.cancel()
+    roadSnappedLocationTask = nil
   }
 
   // MARK: - Menu handlers
@@ -306,7 +349,7 @@ extension GMSNavigationNavState: @retroactive CustomStringConvertible {
     case .unknown:
       return "Unknown"
     @unknown default:
-      fatalError("Invalid Nav State: \(self)")
+      return "Unknown (\(rawValue))"
     }
   }
 }

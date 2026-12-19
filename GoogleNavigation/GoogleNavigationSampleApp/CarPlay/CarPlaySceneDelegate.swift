@@ -28,7 +28,7 @@ class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
   ) {
     self.interfaceController = interfaceController
     let informationTemplate =
-      CarPlayApplicationSceneInformationController.makeInformationTemplate(window: window)
+      CarPlayApplicationSceneInformationController.makeInformationTemplate()
     interfaceController.setRootTemplate(informationTemplate, animated: false) { _, _ in }
   }
 
