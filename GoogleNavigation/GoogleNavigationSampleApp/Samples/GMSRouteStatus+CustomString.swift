@@ -42,7 +42,7 @@ extension GMSRouteStatus: @retroactive CustomStringConvertible {
     case .travelModeUnsupported:
       return "Error: Unsupported travel mode"
     @unknown default:
-      return "Unknown route status: \(self)"
+      return "Unknown route status: \(rawValue)"
     }
   }
 }
