@@ -28,6 +28,7 @@ class SampleListViewController: UITableViewController {
       "Navigation SDK Demos", comment: "Navigation SDK Demos")
     tableView.register(
       UITableViewCell.self, forCellReuseIdentifier: SampleListViewController.sampleCellIdentifier)
+    tableView.accessibilityIdentifier = "sampleListTable"
     locationManager.delegate = self
   }
 
@@ -52,8 +53,10 @@ class SampleListViewController: UITableViewController {
     let cell = tableView.dequeueReusableCell(
       withIdentifier: SampleListViewController.sampleCellIdentifier, for: indexPath)
     var configuration = cell.defaultContentConfiguration()
-    configuration.text = sample(at: indexPath)?.title
+    let title = sample(at: indexPath)?.title
+    configuration.text = title
     cell.contentConfiguration = configuration
+    cell.accessibilityIdentifier = title.map { "sampleCell.\($0)" }
     return cell
   }
 
@@ -90,6 +93,11 @@ class SampleListViewController: UITableViewController {
 
   /// Ensures terms and conditions have been accepted and if so loads the given `sample`.
   private func loadSampleWithTermsAndAuthorizationsRequest(_ sample: Sample) {
+    if CommandLine.arguments.contains("-UITesting") {
+      load(sample)
+      return
+    }
+
     // Show the terms and conditions.
     let options = GMSNavigationTermsAndConditionsOptions(companyName: SampleListViewController.companyName)
     GMSNavigationServices.showTermsAndConditionsDialogIfNeeded(with: options) { termsAccepted in
