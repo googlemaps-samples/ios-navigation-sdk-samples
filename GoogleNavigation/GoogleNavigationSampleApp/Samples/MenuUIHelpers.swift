@@ -141,8 +141,8 @@ extension UITextField {
     onDone doneTargetActionPair: TargetActionPair? = nil,
     onCancel cancelTargetActionPair: TargetActionPair? = nil
   ) {
-    let onCancel = doneTargetActionPair ?? (target: self, action: #selector(cancelButtonTapped))
-    let onDone = cancelTargetActionPair ?? (target: self, action: #selector(doneButtonTapped))
+    let onDone = doneTargetActionPair ?? (target: self, action: #selector(doneButtonTapped))
+    let onCancel = cancelTargetActionPair ?? (target: self, action: #selector(cancelButtonTapped))
 
     let toolbar: UIToolbar = UIToolbar()
     toolbar.barStyle = .default

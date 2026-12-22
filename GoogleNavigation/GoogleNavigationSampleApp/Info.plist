@@ -24,8 +24,6 @@
 	<true/>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>This app needs permission to use your location for turn-by-turn navigation including notifications when the app is in the background.</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>This app needs permission to use your location for turn-by-turn navigation including notifications when the app is in the background.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>This app needs permission to use your location for turn-by-turn navigation.</string>
 	<key>UIApplicationSceneManifest</key>

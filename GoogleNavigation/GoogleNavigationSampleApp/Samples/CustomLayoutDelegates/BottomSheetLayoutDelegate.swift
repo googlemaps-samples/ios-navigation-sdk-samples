@@ -60,7 +60,9 @@ extension CACornerMask {
   /// bottom sheet and above the prompt if one is currently displayed.
   private lazy var mapContentsBottomGuide: UILayoutGuide = {
     let layoutGuide = UILayoutGuide()
-    layoutGuide.identifier = "mapContentBottomLayoutGuide"
+    #if DEBUG
+      layoutGuide.identifier = "mapContentsBottomLayoutGuide"
+    #endif  // DEBUG
     return layoutGuide
   }()
 
@@ -140,6 +142,8 @@ extension CACornerMask {
   public func disableNavigationUI(navMap: GMSMapView, oldState: NavigationReadyUIState) {
     navigationReadyElements?.deactivate()
     navigationReadyElements = nil
+    bottomSheet.grabberView.removeGestureRecognizer(bottomSheetPanGesture)
+    navMap.removeLayoutGuide(mapContentsBottomGuide)
   }
 
   public func startGuidance(

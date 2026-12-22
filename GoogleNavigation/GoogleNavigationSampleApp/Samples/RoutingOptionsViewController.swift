@@ -249,8 +249,9 @@ class RoutingOptionsViewController: BaseSampleViewController {
     let navigator = mapView.navigator
     clearRoute()
     navigator?.clearDestinations()
-    navigator?.setDestinations(currentWaypoints, routingOptions: routingOptions) { routeDescription, error in
-      self.handleRouteCallback(with: routeDescription, error: error)
+    navigator?.setDestinations(currentWaypoints, routingOptions: routingOptions) {
+      [weak self] routeDescription, error in
+      self?.handleRouteCallback(with: routeDescription, error: error)
     }
   }
 
@@ -402,7 +403,7 @@ extension GMSNavigationTravelMode: @retroactive CaseIterable, @retroactive Custo
     case .taxicab:
       return "Taxicab"
     @unknown default:
-      fatalError()
+      return "Unknown (\(rawValue))"
     }
   }
 }
@@ -421,7 +422,7 @@ extension GMSNavigationAlternateRoutesStrategy: @retroactive CaseIterable, @retr
     case .one:
       return "One"
     @unknown default:
-      fatalError()
+      return "Unknown (\(rawValue))"
     }
   }
 }
@@ -440,7 +441,7 @@ extension GMSNavigationRoutingStrategy: @retroactive CaseIterable, @retroactive 
     case .deltaToTargetDistance:
       return "Target Distance"
     @unknown default:
-      fatalError()
+      return "Unknown (\(rawValue))"
     }
   }
 }

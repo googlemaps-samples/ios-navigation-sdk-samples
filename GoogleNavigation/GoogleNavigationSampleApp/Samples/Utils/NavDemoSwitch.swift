@@ -30,7 +30,7 @@ class NavDemoSwitch: UIView {
     didSet {
       guard oldValue != isEnabled else { return }
       control.isEnabled = isEnabled
-      titleLabel.textColor = isEnabled ? textColor : .lightGray
+      titleLabel.textColor = isEnabled ? textColor : .secondaryLabel
     }
   }
 
@@ -38,11 +38,11 @@ class NavDemoSwitch: UIView {
   ///
   /// - Parameters:
   ///   - title: The title which appears on the left hand side of the switch.
-  ///   - textColor: The text color of the title. Defaults to `.black`.
+  ///   - textColor: The text color of the title. Defaults to `.label`.
   ///   - initialState: The initial state of the switch. Defaults to `false`.
   ///   - onValueChanged: The target/action pair for the `.valueChanged` event.
   init(
-    title: String?, textColor: UIColor = .black, initialState: Bool = false,
+    title: String?, textColor: UIColor = .label, initialState: Bool = false,
     onValueChanged targetActionPair: TargetActionPair
   ) {
     self.titleLabel = MenuUIHelpers.makeLabel(text: title ?? "")

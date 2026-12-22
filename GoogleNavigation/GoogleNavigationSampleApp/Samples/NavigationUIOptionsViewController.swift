@@ -54,6 +54,9 @@ class NavigationUIOptionsViewController: BaseSampleViewController {
   /// It will only be enabled when navigation has arrived at a waypoint.
   private lazy var continueToNextWaypointButton: UIButton = {
     var configuration = UIButton.Configuration.filled()
+    configuration.title = "Continue to next waypoint"
+    configuration.baseBackgroundColor = .systemGray
+    configuration.baseForegroundColor = .white
     configuration.contentInsets = NSDirectionalEdgeInsets(
       top: Constants.standardPadding,
       leading: Constants.standardPadding,
@@ -62,10 +65,6 @@ class NavigationUIOptionsViewController: BaseSampleViewController {
     configuration.cornerStyle = .fixed
     configuration.background.cornerRadius = 5
     let button = UIButton(configuration: configuration)
-    button.backgroundColor = .systemGray
-    button.setTitleColor(.white, for: .normal)
-    button.setTitleColor(.lightText, for: .disabled)
-    button.setTitle("Continue to next waypoint", for: .normal)
     button.addTarget(self, action: #selector(continueToNextWaypoint), for: .touchUpInside)
     button.translatesAutoresizingMaskIntoConstraints = false
     button.isEnabled = false
@@ -90,6 +89,17 @@ class NavigationUIOptionsViewController: BaseSampleViewController {
     // The navigation controller is shared with other view controllers that may show the navigation
     // bar, e.g. the sample list during a cancelled interactive pop, so re-apply fullscreen mode.
     navigationController?.setNavigationBarHidden(isFullscreen, animated: animated)
+  }
+
+  override func viewWillDisappear(_ animated: Bool) {
+    super.viewWillDisappear(animated)
+    // Invalidate any pending timer so it cannot fire after the sample is dismissed.
+    autoFollowTimer?.invalidate()
+    autoFollowTimer = nil
+  }
+
+  deinit {
+    autoFollowTimer?.invalidate()
   }
 
   override func viewDidLoad() {
@@ -247,8 +257,8 @@ class NavigationUIOptionsViewController: BaseSampleViewController {
     // Clear previous destinations and set the new destinations.
     let navigator = mapView.navigator
     navigator?.clearDestinations()
-    navigator?.setDestinations(waypoints) { routeDescription, error in
-      self.handleRouteCallback(with: routeDescription, error: error)
+    navigator?.setDestinations(waypoints) { [weak self] routeDescription, error in
+      self?.handleRouteCallback(with: routeDescription, error: error)
     }
   }
 
@@ -614,7 +624,7 @@ extension GMSNavigationCameraMode: @retroactive CaseIterable, @retroactive Custo
     case .overview:
       return "Overview"
     @unknown default:
-      fatalError()
+      return "Unknown (\(rawValue))"
     }
   }
 }
@@ -633,7 +643,7 @@ extension GMSNavigationCameraPerspective: @retroactive CaseIterable, @retroactiv
     case .topDownHeadingUp:
       return "Top-down heading-up"
     @unknown default:
-      fatalError()
+      return "Unknown (\(rawValue))"
     }
   }
 }
@@ -654,9 +664,9 @@ extension GMSMapViewType: @retroactive CaseIterable, @retroactive CustomStringCo
     case .hybrid:
       return "Hybrid"
     case .none:
-      fatalError()
+      return "None"
     @unknown default:
-      fatalError()
+      return "Unknown (\(rawValue))"
     }
   }
 }

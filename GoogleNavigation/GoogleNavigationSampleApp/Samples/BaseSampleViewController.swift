@@ -126,6 +126,7 @@ class BaseSampleViewController: UIViewController {
   private var menuExpandedWidthConstraint = NSLayoutConstraint()
   private var controlsExpandedWidthConstraint = NSLayoutConstraint()
   private var shouldToggleMenuCollapsed = true
+  private var isObservingKeyboard = false
 
   // MARK: - View controller methods
 
@@ -161,7 +162,9 @@ class BaseSampleViewController: UIViewController {
   override func viewWillAppear(_ animated: Bool) {
     super.viewWillAppear(animated)
 
-    // Register for keyboard notifications in order to adjust the UI.
+    // Guard registration so repeated appearances cannot stack duplicate keyboard observers.
+    guard !isObservingKeyboard else { return }
+    isObservingKeyboard = true
     NotificationCenter.default.addObserver(
       self,
       selector: #selector(keyboardWillShow(notification:)),
@@ -172,6 +175,22 @@ class BaseSampleViewController: UIViewController {
       selector: #selector(keyboardWillHide(notification:)),
       name: UIResponder.keyboardWillHideNotification,
       object: nil)
+  }
+
+  override func viewWillDisappear(_ animated: Bool) {
+    super.viewWillDisappear(animated)
+
+    if isObservingKeyboard {
+      NotificationCenter.default.removeObserver(
+        self, name: UIResponder.keyboardWillShowNotification, object: nil)
+      NotificationCenter.default.removeObserver(
+        self, name: UIResponder.keyboardWillHideNotification, object: nil)
+      isObservingKeyboard = false
+    }
+  }
+
+  deinit {
+    NotificationCenter.default.removeObserver(self)
   }
   
   // MARK: - Set Destinations Error Handling
@@ -394,10 +413,13 @@ class BaseSampleViewController: UIViewController {
     }
     let animationDuration =
       userInfo[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double ?? 0
-    let animationCurveRawValue =
-      (userInfo[UIResponder.keyboardAnimationCurveUserInfoKey] as? Int)
-      ?? Int(UIView.AnimationOptions.curveEaseInOut.rawValue)
-    let animationCurve = UIView.AnimationOptions(rawValue: UInt(animationCurveRawValue))
+    let animationCurve: UIView.AnimationOptions
+    if let curveRawValue = userInfo[UIResponder.keyboardAnimationCurveUserInfoKey] as? Int {
+      // UIView.AnimationCurve raw values live in bits 16..18 of UIView.AnimationOptions.
+      animationCurve = UIView.AnimationOptions(rawValue: UInt(curveRawValue) << 16)
+    } else {
+      animationCurve = .curveEaseInOut
+    }
     UIView.animate(
       withDuration: animationDuration,
       delay: TimeInterval(0),
