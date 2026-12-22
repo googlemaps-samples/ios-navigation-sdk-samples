@@ -35,6 +35,20 @@
                ReferencedContainer = "container:GoogleNavigationSampleApp.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "B2C3D4E50000000000000050"
+               BuildableName = "GoogleNavigationSampleAppUITests.xctest"
+               BlueprintName = "GoogleNavigationSampleAppUITests"
+               ReferencedContainer = "container:GoogleNavigationSampleApp.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -52,6 +66,17 @@
                BlueprintIdentifier = "A1B2C3D40000000000000050"
                BuildableName = "GoogleNavigationSampleAppTests.xctest"
                BlueprintName = "GoogleNavigationSampleAppTests"
+               ReferencedContainer = "container:GoogleNavigationSampleApp.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "B2C3D4E50000000000000050"
+               BuildableName = "GoogleNavigationSampleAppUITests.xctest"
+               BlueprintName = "GoogleNavigationSampleAppUITests"
                ReferencedContainer = "container:GoogleNavigationSampleApp.xcodeproj">
             </BuildableReference>
          </TestableReference>
