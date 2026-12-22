@@ -47,7 +47,7 @@ jobs:
             restore-keys: |
               ${{ runner.os }}-spm-
 
-        - name: Build project (Debug & Release)
+        - name: Build project (Debug & Release) & Run Unit Tests
           shell: bash
           run: |
             set -euo pipefail
@@ -98,6 +98,29 @@ jobs:
                   build
               fi
             done
+
+            echo "Running unit tests (GoogleNavigationSampleAppTests)"
+            if command -v xcpretty >/dev/null 2>&1; then
+              xcodebuild \
+                -project GoogleNavigation/GoogleNavigationSampleApp.xcodeproj \
+                -scheme GoogleNavigationSampleApp \
+                -configuration Debug \
+                -destination "platform=iOS Simulator,id=${SIMULATOR_ID}" \
+                -clonedSourcePackagesDirPath .build/SourcePackages \
+                -only-testing:GoogleNavigationSampleAppTests \
+                CODE_SIGNING_ALLOWED=NO \
+                test | xcpretty
+            else
+              xcodebuild \
+                -project GoogleNavigation/GoogleNavigationSampleApp.xcodeproj \
+                -scheme GoogleNavigationSampleApp \
+                -configuration Debug \
+                -destination "platform=iOS Simulator,id=${SIMULATOR_ID}" \
+                -clonedSourcePackagesDirPath .build/SourcePackages \
+                -only-testing:GoogleNavigationSampleAppTests \
+                CODE_SIGNING_ALLOWED=NO \
+                test
+            fi
   
     test: # used as required status check
       runs-on: ubuntu-latest

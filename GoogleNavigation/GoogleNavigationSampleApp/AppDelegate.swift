@@ -25,7 +25,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GMSServices.provideAPIKey(apiKey)
+    let resolvedAPIKey =
+      apiKey.isEmpty && ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+      ? "TEST_API_KEY"
+      : apiKey
+    GMSServices.provideAPIKey(resolvedAPIKey)
     return true
   }
 }
