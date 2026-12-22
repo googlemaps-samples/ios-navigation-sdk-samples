@@ -15,7 +15,7 @@
 // Your API Key should be kept private.
 //
 // See documentation on getting an API Key for your API Project here:
-// https://developers.google.com/maps/documentation/ios/start#get-key
+// https://developers.google.com/maps/documentation/navigation/ios-sdk/get-api-key
 
 #error("Register for API Key and insert here. Then delete this line.")
 let apiKey = ""

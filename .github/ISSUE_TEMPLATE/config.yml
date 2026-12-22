@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Google Maps Platform Issue Tracker
+    url: https://developers.google.com/maps/support/#issue_tracker
+    about: Report bugs or request features for the Google Navigation SDK for iOS itself.
+  - name: Google Maps Platform Developer Community & Discord
+    url: https://developers.google.com/maps/developer-community
+    about: Ask technical questions and discuss with other Google Maps Platform developers.
